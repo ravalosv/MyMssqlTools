@@ -1,0 +1,1335 @@
+25/04/2026 07:37:14 a. m. - Microsoft VSIX Installer
+25/04/2026 07:37:14 a. m. - -------------------------------------------
+25/04/2026 07:37:14 a. m. - vsixinstaller.exe version:
+25/04/2026 07:37:14 a. m. - 18.4.38+9949ddb0e1
+25/04/2026 07:37:14 a. m. - -------------------------------------------
+25/04/2026 07:37:14 a. m. - Command line parameters:
+25/04/2026 07:37:14 a. m. - C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VSIXInstaller.exe,E:\Mis Proyectos\Home\MSSQL-Tools\src\MssqlTools.SsmsTextSearch.SsmsIntegration\bin\Debug\net481\MssqlTools.SsmsTextSearch.SsmsIntegration.vsix
+25/04/2026 07:37:14 a. m. - -------------------------------------------
+25/04/2026 07:37:14 a. m. - Microsoft VSIX Installer
+25/04/2026 07:37:14 a. m. - -------------------------------------------
+25/04/2026 07:37:15 a. m. - Initializing Install...
+25/04/2026 07:37:15 a. m. - Buscando productos aplicables...
+25/04/2026 07:37:15 a. m. - Producto instalado encontrado: SQL Server Management Studio 21
+25/04/2026 07:37:16 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:16 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml - Timestamp: 134157376928643014
+25/04/2026 07:37:16 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134050536903091676
+25/04/2026 07:37:16 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:16 a. m. - Try downloading compatibility list file.
+25/04/2026 07:37:16 a. m. - Visual Studio Version: 21.6.36603.0
+25/04/2026 07:37:16 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:16 a. m. - Using AlwaysInvalidCacheInvalidationHandler for VSIXInstaller host.
+25/04/2026 07:37:16 a. m. - User extensions root: C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions
+25/04/2026 07:37:16 a. m. - Application extensions root: C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Compatibility list file in server is same from local path.
+25/04/2026 07:37:16 a. m. - File content is not updated or not found while downloading the compatibility list file.
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'PerUserExtensionLocator' because the per-user invalidation handler was invalidated
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'PerMachineExtensionLocator' because the per-instance invalidation handler was invalidated
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'PerUserSdkExtensionLocator' because the current cache was invalidated.
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'PerMachineSdkExtensionLocator' because the current cache was invalidated.
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'VisualStudioExtensibilityExtensionStartupLocator+PerMachine' because the per-instance invalidation handler was invalidated
+25/04/2026 07:37:16 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:16 a. m. - Running extension locator 'VisualStudioExtensibilityExtensionStartupLocator+PerUser' because the per-user invalidation handler was invalidated
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Application\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\DebugAdapterHost\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\DebuggerServices\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Portable Library Tools\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\SSMS.Copilot\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\SSMS.PresenterMode\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Web Tools Shared\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\CodeSense\Framework\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\10.0\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\11.0\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\12.0\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\14.0\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Microsoft\Web Tools\Azure\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\CallHierarchy\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ClientDiagnostics\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Commands\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Editor\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ErrorList\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Extensibility\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Identity\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\LanguageServer\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Markdown\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Microsoft.VisualStudio.Copilot.Contracts\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\NavigateTo\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\OpenFolder\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ProductUpdate\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Project\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ProjectServices\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ProjectSystemQuery\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ReferenceManager\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Search\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Terminal\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\TextMate\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Debugger\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\DiagnosticsHub\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\MefHosting\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\ParallelDebugger\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\PerfMarkers\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Shell\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\TreeNavigation\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\GraphProviderPackage\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\ClientDiagnostics\AppResponsiveness\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Language\GenerateType\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\ExpressionEvaluators\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\VC\Debugger\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\VisualStudio\Editors\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Debugger\Visualizers\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\TreeNavigation\GraphProvider\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Visual Studio MPF\17.0\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\Providers\ManagedProvider\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\Providers\Solution\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices\Core\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Application' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Application\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Debugger.VSCodeDebuggerHost.Microsoft.42741dc7-574b-4d5b-b8d7-02b7d23cbc85' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Debugger.VSCodeDebuggerHost.Microsoft.42741dc7-574b-4d5b-b8d7-02b7d23cbc85' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Debugger.BrokeredServices' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Debugger.BrokeredServices' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '10143FCD-81D4-434C-8360-6557F1C053E9' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '10143FCD-81D4-434C-8360-6557F1C053E9' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.SqlServer.Management.Copilot' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.SqlServer.Management.Copilot' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'PresenterMode.f9f810ec-de44-446c-8a33-9454e8b584af' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'PresenterMode.f9f810ec-de44-446c-8a33-9454e8b584af' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'E8105105-1014-4688-9F62-52186FEBF19B' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'E8105105-1014-4688-9F62-52186FEBF19B' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '157a4c97-f489-4efd-8700-3b50d586fa58' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '157a4c97-f489-4efd-8700-3b50d586fa58' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.MPF' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.11.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.MPF.11.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.12.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.MPF.12.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.14.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.MPF.14.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '614747DE-4215-4F0B-B663-DAC4DB7E44F8' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '614747DE-4215-4F0B-B663-DAC4DB7E44F8' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.CallHierarchy' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.CallHierarchy' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'ClientDiagnostics..ac2d8bbe-fced-4277-8f61-24cecafa06b6' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'ClientDiagnostics..ac2d8bbe-fced-4277-8f61-24cecafa06b6' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Commands.d1d01a95-e978-4540-bd6f-20bda7ce4929' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Commands.d1d01a95-e978-4540-bd6f-20bda7ce4929' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Editor' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.Editor' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ErrorList' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.ErrorList' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Extensibility.Container' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Extensibility.Container' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Identity' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Identity' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.LanguageServer' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.LanguageServer' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Markdown' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.Markdown' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Copilot.Contracts' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Copilot.Contracts' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.NavigateTo' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.NavigateTo' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.AnyCode' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.AnyCode' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '8EAF6C8E-1283-4EEE-AB6E-F0F087BFCBFD' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '8EAF6C8E-1283-4EEE-AB6E-F0F087BFCBFD' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectSystem' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.ProjectSystem' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectServices' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.ProjectServices' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectSystem.Query' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.ProjectSystem.Query' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ReferenceManager' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.ReferenceManager' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Search' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.Search' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Terminal.x64' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.Terminal.x64' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TextMateGrammars' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.TextMateGrammars' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'VsDebugPresentationPackage' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'VsDebugPresentationPackage' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '22512d50-40bc-4dea-89b1-21d70bb4218e' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '22512d50-40bc-4dea-89b1-21d70bb4218e' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.MefHost' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform.MefHost' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'ParallelDebugPackage' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'ParallelDebugPackage' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'PerfMarkers.Microsoft Corporation.5f945160-e23d-49c5-8997-e05932baa944' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'PerfMarkers.Microsoft Corporation.5f945160-e23d-49c5-8997-e05932baa944' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Platform' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TreeNavigation' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.TreeNavigation' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '5F2E5E42-4192-4D79-A0D8-1D881E808829' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '5F2E5E42-4192-4D79-A0D8-1D881E808829' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'AppResponsiveness..D57E4960-6C0D-4336-AFEF-CB2FAD5E97AD' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'AppResponsiveness..D57E4960-6C0D-4336-AFEF-CB2FAD5E97AD' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Language.GenerateType' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Language.GenerateType' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.Extensions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.Extensions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '21BAC26D-2935-4D0D-A282-AD647E2592B5' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '21BAC26D-2935-4D0D-A282-AD647E2592B5' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '0b5e8ddb-f12d-4131-a71d-77acc26a798f' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '0b5e8ddb-f12d-4131-a71d-77acc26a798f' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'CppDebug' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'CppDebug' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'F6B5EACA-7FA1-4591-8D40-A38234763621' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'F6B5EACA-7FA1-4591-8D40-A38234763621' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.DebuggerVisualizers.Package' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.DebuggerVisualizers.Package' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TreeNavigation.GraphProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.TreeNavigation.GraphProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.17.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.MPF.17.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Progression.LanguageService.ManagedProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Progression.LanguageService.ManagedProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Progression.VSProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.Progression.VSProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.MinGit' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.MinGit' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension '77E1B4B1-51C4-4B24-9CA2-3CFAC4943DFF' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension '77E1B4B1-51C4-4B24-9CA2-3CFAC4943DFF' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Discovered extension with identifier 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' at 'C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\Extensions\Application\' is already in the cache.
+25/04/2026 07:37:16 a. m. - Discovered extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' is already in the cache. Skipping it.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Users\raval\AppData\Local\Microsoft SDKs' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\extension.vsixmanifest.
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.Desktop' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\' is already in the cache.
+25/04/2026 07:37:16 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.Desktop' is already in the cache. Skipping it.
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\' is already in the cache.
+25/04/2026 07:37:16 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' is already in the cache. Skipping it.
+25/04/2026 07:37:16 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:16 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:16 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.WindowsStore' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\' is already in the cache.
+25/04/2026 07:37:16 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' is already in the cache. Skipping it.
+25/04/2026 07:37:16 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 21.
+25/04/2026 07:37:16 a. m. - Producto instalado encontrado: Visual Studio Community 2019
+25/04/2026 07:37:16 a. m. - Producto instalado encontrado: Visual Studio Community 2022
+25/04/2026 07:37:16 a. m. - Producto instalado encontrado: SQL Server Management Studio 22
+25/04/2026 07:37:17 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:17 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml - Timestamp: 134215748651745425
+25/04/2026 07:37:17 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134092687922373494
+25/04/2026 07:37:17 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:17 a. m. - Compatibility list file is not stale. It is 0 days old. Skipping download.
+25/04/2026 07:37:17 a. m. - Visual Studio Version: 22.0.11205.157
+25/04/2026 07:37:17 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:17 a. m. - Using AlwaysInvalidCacheInvalidationHandler for VSIXInstaller host.
+25/04/2026 07:37:17 a. m. - User extensions root: C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions
+25/04/2026 07:37:17 a. m. - Application extensions root: C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'PerUserExtensionLocator' because the per-user invalidation handler was invalidated
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'PerMachineExtensionLocator' because the per-instance invalidation handler was invalidated
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'PerUserSdkExtensionLocator' because the current cache was invalidated.
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'PerMachineSdkExtensionLocator' because the current cache was invalidated.
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'VisualStudioExtensibilityExtensionStartupLocator+PerMachine' because the per-instance invalidation handler was invalidated
+25/04/2026 07:37:17 a. m. - Cache invalidated by 'AlwaysInvalidCacheInvalidationHandler'
+25/04/2026 07:37:17 a. m. - Running extension locator 'VisualStudioExtensibilityExtensionStartupLocator+PerUser' because the per-user invalidation handler was invalidated
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Application\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Copilot\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\DebugAdapterHost\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\DebuggerServices\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\IntelliCode\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\IntelliCode.CSharp\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Portable Library Tools\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\SSMS.PresenterMode\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\SSMS.SqlCompletions\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\SSMSAgent\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Web Tools Shared\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\CodeSense\Framework\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\10.0\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\11.0\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\12.0\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Visual Studio MPF\14.0\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Microsoft\Web Tools\Azure\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\CallHierarchy\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ClientDiagnostics\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\CodeAnalysis\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Editor\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ErrorList\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Extensibility\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Identity\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\InteractiveWindow\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\LanguageServer\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Markdown\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Microsoft.VisualStudio.Copilot.Contracts\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\NavigateTo\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\OpenFolder\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ProductUpdate\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Project\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ProjectServices\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ProjectSystemQuery\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ReferenceManager\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Search\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\TextMate\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Debugger\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\DiagnosticsHub\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\MefHosting\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\ParallelDebugger\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\PerfMarkers\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Shell\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\TreeNavigation\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\GraphProviderPackage\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\ClientDiagnostics\AppResponsiveness\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Language\GenerateType\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\ExpressionEvaluators\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\VC\Debugger\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\VisualStudio\Editors\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Debugger\Visualizers\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\TreeNavigation\GraphProvider\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Visual Studio MPF\17.0\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\Providers\ManagedProvider\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\Architecture Tools\Providers\Solution\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices\Core\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Application' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Application\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'VisualStudio.GitHub.Copilot' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'VisualStudio.GitHub.Copilot' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Debugger.VSCodeDebuggerHost.Microsoft.42741dc7-574b-4d5b-b8d7-02b7d23cbc85' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Debugger.VSCodeDebuggerHost.Microsoft.42741dc7-574b-4d5b-b8d7-02b7d23cbc85' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Debugger.BrokeredServices' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Debugger.BrokeredServices' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'IntelliCode.VSIX.598224b2-b987-401b-8509-f568d0c0b946' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'IntelliCode.VSIX.598224b2-b987-401b-8509-f568d0c0b946' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.IntelliCode.CSharp' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.IntelliCode.CSharp' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '10143FCD-81D4-434C-8360-6557F1C053E9' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '10143FCD-81D4-434C-8360-6557F1C053E9' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'PresenterMode.f9f810ec-de44-446c-8a33-9454e8b584af' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'PresenterMode.f9f810ec-de44-446c-8a33-9454e8b584af' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'SqlCompletions.295ab435-2cc8-4037-9897-bdad8795340c' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'SqlCompletions.295ab435-2cc8-4037-9897-bdad8795340c' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.SqlServer.Management.Copilot.SSMSAgent' initial state set to 'Enabled'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'E8105105-1014-4688-9F62-52186FEBF19B' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'E8105105-1014-4688-9F62-52186FEBF19B' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '157a4c97-f489-4efd-8700-3b50d586fa58' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '157a4c97-f489-4efd-8700-3b50d586fa58' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MPF' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.11.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MPF.11.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.12.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MPF.12.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.14.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MPF.14.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '614747DE-4215-4F0B-B663-DAC4DB7E44F8' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '614747DE-4215-4F0B-B663-DAC4DB7E44F8' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.CallHierarchy' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform.CallHierarchy' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'ClientDiagnostics..ac2d8bbe-fced-4277-8f61-24cecafa06b6' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'ClientDiagnostics..ac2d8bbe-fced-4277-8f61-24cecafa06b6' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.CodeAnalysis' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.CodeAnalysis' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Editor' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform.Editor' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ErrorList' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.ErrorList' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Extensibility.Container' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Extensibility.Container' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Identity' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Identity' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '1F42C6D0-F876-4AF0-8185-1BEB0A325BB2' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '1F42C6D0-F876-4AF0-8185-1BEB0A325BB2' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.LanguageServer' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.LanguageServer' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Markdown' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform.Markdown' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Copilot.Contracts' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Copilot.Contracts' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.NavigateTo' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform.NavigateTo' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.AnyCode' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.AnyCode' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '8EAF6C8E-1283-4EEE-AB6E-F0F087BFCBFD' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '8EAF6C8E-1283-4EEE-AB6E-F0F087BFCBFD' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectSystem' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.ProjectSystem' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectServices' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.ProjectServices' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ProjectSystem.Query' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.ProjectSystem.Query' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.ReferenceManager' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.ReferenceManager' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform.Search' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform.Search' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TextMateGrammars' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.TextMateGrammars' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'VsDebugPresentationPackage' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'VsDebugPresentationPackage' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '22512d50-40bc-4dea-89b1-21d70bb4218e' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '22512d50-40bc-4dea-89b1-21d70bb4218e' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MefHosting' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MefHosting' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'ParallelDebugPackage' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'ParallelDebugPackage' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'PerfMarkers.Microsoft Corporation.5f945160-e23d-49c5-8997-e05932baa944' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'PerfMarkers.Microsoft Corporation.5f945160-e23d-49c5-8997-e05932baa944' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Platform' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Platform' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TreeNavigation' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.TreeNavigation' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '5F2E5E42-4192-4D79-A0D8-1D881E808829' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '5F2E5E42-4192-4D79-A0D8-1D881E808829' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'AppResponsiveness..D57E4960-6C0D-4336-AFEF-CB2FAD5E97AD' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'AppResponsiveness..D57E4960-6C0D-4336-AFEF-CB2FAD5E97AD' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Language.GenerateType' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Language.GenerateType' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.Extensions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.Extensions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '21BAC26D-2935-4D0D-A282-AD647E2592B5' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '21BAC26D-2935-4D0D-A282-AD647E2592B5' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '0b5e8ddb-f12d-4131-a71d-77acc26a798f' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '0b5e8ddb-f12d-4131-a71d-77acc26a798f' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'CppDebug' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'CppDebug' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'F6B5EACA-7FA1-4591-8D40-A38234763621' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'F6B5EACA-7FA1-4591-8D40-A38234763621' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.DebuggerVisualizers.Package' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.DebuggerVisualizers.Package' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TreeNavigation.GraphProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.TreeNavigation.GraphProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.MPF.17.0' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.MPF.17.0' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Progression.LanguageService.ManagedProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Progression.LanguageService.ManagedProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.Progression.VSProvider' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.Progression.VSProvider' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.MinGit' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.VisualStudio.TeamFoundation.TeamExplorer.MinGit' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension '77E1B4B1-51C4-4B24-9CA2-3CFAC4943DFF' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension '77E1B4B1-51C4-4B24-9CA2-3CFAC4943DFF' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Discovered extension with identifier 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' at 'C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Extensions\Application\' is already in the cache.
+25/04/2026 07:37:17 a. m. - Discovered extension 'SSMS.9aa94b07-b8c4-411a-9d68-9287fd610c1b' is already in the cache. Skipping it.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Users\raval\AppData\Local\Microsoft SDKs' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Capping recursion at 5 directories in each extension root 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions' due to 'default limit behavior'.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Found extension manifest at C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\extension.vsixmanifest.
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.Desktop' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.Desktop' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Desktop SDK\' is already in the cache.
+25/04/2026 07:37:17 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.Desktop' is already in the cache. Skipping it.
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\SDK ARM Additions\' is already in the cache.
+25/04/2026 07:37:17 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.DesktopArmAdditions' is already in the cache. Skipping it.
+25/04/2026 07:37:17 a. m. - Setting discovered per-machine extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state to InitialExtensionState { State = Enabled, Reason = Per-machine extension enabled by default }
+25/04/2026 07:37:17 a. m. - Extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' initial state set to 'Enabled' because 'Per-machine extension enabled by default'
+25/04/2026 07:37:17 a. m. - Discovered extension with identifier 'Microsoft.Windows.DevelopmentKit.WindowsStore' at 'C:\Program Files (x86)\Common Files\Microsoft\ExtensionManager\Extensions\Microsoft\Windows Kits\10\Windows Store SDK\' is already in the cache.
+25/04/2026 07:37:17 a. m. - Discovered extension 'Microsoft.Windows.DevelopmentKit.WindowsStore' is already in the cache. Skipping it.
+25/04/2026 07:37:17 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 22.
+25/04/2026 07:37:17 a. m. - Producto instalado encontrado: Ubicación global
+25/04/2026 07:37:17 a. m. - Detalles de la extensión...
+25/04/2026 07:37:17 a. m. - 	Identifier         : MssqlTools.SsmsTextSearch
+25/04/2026 07:37:17 a. m. - 	Name               : MSSQL Tools - SQL Text Search
+25/04/2026 07:37:17 a. m. - 	Author             : ravalosv@gmail.com
+25/04/2026 07:37:17 a. m. - 	Version            : 0.1.0
+25/04/2026 07:37:17 a. m. - 	Description        : Herramienta para buscar texto en la conexion activa o manual de SQL Server desde SSMS.
+25/04/2026 07:37:17 a. m. - 	Locale             : es-VE
+25/04/2026 07:37:17 a. m. - 	MoreInfoURL        : 
+25/04/2026 07:37:17 a. m. - 	InstalledByMSI     : False
+25/04/2026 07:37:17 a. m. - 	SupportedFrameworkVersionRange : [4.8.1,)
+25/04/2026 07:37:17 a. m. - 	SignatureState     : Unsigned
+25/04/2026 07:37:17 a. m. - 	Productos admitidos : 
+25/04/2026 07:37:17 a. m. - 		Microsoft.VisualStudio.Ssms
+25/04/2026 07:37:17 a. m. - 			Version : [21.0,23.0)
+25/04/2026 07:37:17 a. m. - 			ProductArchitecture : amd64
+25/04/2026 07:37:17 a. m. - 	Referencias        : 
+25/04/2026 07:37:17 a. m. - 	Requisitos previos : 
+25/04/2026 07:37:17 a. m. - 		-------------------------------------------------------
+25/04/2026 07:37:17 a. m. - 		Identifier   : Microsoft.VisualStudio.Component.CoreEditor
+25/04/2026 07:37:17 a. m. - 		Name         : Visual Studio core editor
+25/04/2026 07:37:17 a. m. - 		Version      : [17.0,)
+25/04/2026 07:37:17 a. m. - Detalles de la firma...
+25/04/2026 07:37:17 a. m. - 	Extension is not signed.
+25/04/2026 07:37:19 a. m. - BEGIN: Processing extension pack
+25/04/2026 07:37:19 a. m. - END: Processing extension pack
+25/04/2026 07:37:19 a. m. - Initializing Install...
+25/04/2026 07:37:19 a. m. - Buscando productos aplicables...
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: SQL Server Management Studio 21
+25/04/2026 07:37:19 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:19 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml - Timestamp: 134157376928643014
+25/04/2026 07:37:19 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134050536903091676
+25/04/2026 07:37:19 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:19 a. m. - Try downloading compatibility list file.
+25/04/2026 07:37:19 a. m. - Visual Studio Version: 21.6.36603.0
+25/04/2026 07:37:19 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 21.
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Visual Studio Community 2019
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Visual Studio Community 2022
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: SQL Server Management Studio 22
+25/04/2026 07:37:19 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:19 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml - Timestamp: 134215748651745425
+25/04/2026 07:37:19 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134092687922373494
+25/04/2026 07:37:19 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:19 a. m. - Compatibility list file is not stale. It is 0 days old. Skipping download.
+25/04/2026 07:37:19 a. m. - Visual Studio Version: 22.0.11205.157
+25/04/2026 07:37:19 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 22.
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Ubicación global
+25/04/2026 07:37:19 a. m. - Detalles de la extensión...
+25/04/2026 07:37:19 a. m. - 	Identifier         : MssqlTools.SsmsTextSearch
+25/04/2026 07:37:19 a. m. - 	Name               : MSSQL Tools - SQL Text Search
+25/04/2026 07:37:19 a. m. - 	Author             : ravalosv@gmail.com
+25/04/2026 07:37:19 a. m. - 	Version            : 0.1.0
+25/04/2026 07:37:19 a. m. - 	Description        : Herramienta para buscar texto en la conexion activa o manual de SQL Server desde SSMS.
+25/04/2026 07:37:19 a. m. - 	Locale             : es-VE
+25/04/2026 07:37:19 a. m. - 	MoreInfoURL        : 
+25/04/2026 07:37:19 a. m. - 	InstalledByMSI     : False
+25/04/2026 07:37:19 a. m. - 	SupportedFrameworkVersionRange : [4.8.1,)
+25/04/2026 07:37:19 a. m. - 	SignatureState     : Unsigned
+25/04/2026 07:37:19 a. m. - 	Productos admitidos : 
+25/04/2026 07:37:19 a. m. - 		Microsoft.VisualStudio.Ssms
+25/04/2026 07:37:19 a. m. - 			Version : [21.0,23.0)
+25/04/2026 07:37:19 a. m. - 			ProductArchitecture : amd64
+25/04/2026 07:37:19 a. m. - 	Referencias        : 
+25/04/2026 07:37:19 a. m. - 	Requisitos previos : 
+25/04/2026 07:37:19 a. m. - 		-------------------------------------------------------
+25/04/2026 07:37:19 a. m. - 		Identifier   : Microsoft.VisualStudio.Component.CoreEditor
+25/04/2026 07:37:19 a. m. - 		Name         : Visual Studio core editor
+25/04/2026 07:37:19 a. m. - 		Version      : [17.0,)
+25/04/2026 07:37:19 a. m. - Detalles de la firma...
+25/04/2026 07:37:19 a. m. - 	Extension is not signed.
+25/04/2026 07:37:19 a. m. - Initializing Install...
+25/04/2026 07:37:19 a. m. - Buscando productos aplicables...
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: SQL Server Management Studio 21
+25/04/2026 07:37:19 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:19 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml - Timestamp: 134157376928643014
+25/04/2026 07:37:19 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 21\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134050536903091676
+25/04/2026 07:37:19 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:19 a. m. - Try downloading compatibility list file.
+25/04/2026 07:37:19 a. m. - Visual Studio Version: 21.6.36603.0
+25/04/2026 07:37:19 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\21.0_eb15627e\Extensions\CompatibilityList.xml
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 21.
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Visual Studio Community 2019
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Visual Studio Community 2022
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: SQL Server Management Studio 22
+25/04/2026 07:37:19 a. m. - Failed to get 'IVsAppCommandLine' service
+25/04/2026 07:37:19 a. m. - Local compatibility list path: C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml - Timestamp: 134215748651745425
+25/04/2026 07:37:19 a. m. - Installed compatibility list path: C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Platform\Shell\CompatibilityList.xml - Timestamp: 134092687922373494
+25/04/2026 07:37:19 a. m. - Using local compatibility list file at 'C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml'.
+25/04/2026 07:37:19 a. m. - Compatibility list file is not stale. It is 0 days old. Skipping download.
+25/04/2026 07:37:19 a. m. - Visual Studio Version: 22.0.11205.157
+25/04/2026 07:37:19 a. m. - Parsing compatibility list file - C:\Users\raval\AppData\Local\Microsoft\SSMS\22.0_3e7568a2\Extensions\CompatibilityList.xml
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - SolutionErrorVisualizer.a392f96b-6b33-4b53-b4bb-3376a05f986c
+Extension Version - (,2.1)
+Extension Action - Disable
+Product Version - [15.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 5fb7364d-2e8c-44a4-95eb-2a382e30fec9
+Extension Version - (,2.9)
+Extension Action - Disable
+Product Version - [14.0.25420.1,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c-RC
+Extension Version - (,1.0)
+Extension Action - Disable
+Product Version - [14.0.22528,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 3a012d4e-6057-4e7c-8123-6d4be1d4723c
+Extension Version - (,42.42.42.42)
+Extension Action - Disable
+Product Version - (,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - DeploymentProject.14.0.VSIX.42D3833A-56C3-440E-8127-558CCE16AE00
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - 177DDE05-53AD-4611-A5A7-1D52F75AA3F0
+Extension Version - (,2.6)
+Extension Action - Warning
+Product Version - [14.0.23010,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VSColorThemeEditor.26c6a2c2-1956-480f-845d-c32d9a14e1b4
+Extension Version - (,)
+Extension Action - Warning
+Product Version - [16.0.28608.199,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.VisualStudio.EdgeDevTools
+Extension Version - [17.2.25.21968,)
+Extension Action - Disable
+Product Version - [17.5.33209.295,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - VS.GitHub.Copilot.Service
+Extension Version - [0.0.1,)
+Extension Action - Disable
+Product Version - [17.10.34720,)
+Disable During Update Configuration - True
+Incompatible Reason - Copilot Transition
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - NuGetSolver.ecccc3de-a53e-4834-8b5d-7f07b8633436
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0,)
+Disable During Update Configuration - False
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.NET.UpgradeAssistant
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.AppCAT
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - Microsoft.GitHub.Copilot.Upgrade.NET
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11018.21,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - AppModernizationForDotNet
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.0.11026.187,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - Found extension in incompatibility list
+Extension ID - TimeStampMargin2022.255e8b14-4a53-4eb7-89a7-7ab741c1f612
+Extension Version - [0.1,)
+Extension Action - Disable
+Product Version - [18.3.11304.161,)
+Disable During Update Configuration - True
+Incompatible Reason - 
+25/04/2026 07:37:19 a. m. - La extensión con el identificador "MssqlTools.SsmsTextSearch" no está instalada en SQL Server Management Studio 22.
+25/04/2026 07:37:19 a. m. - Producto instalado encontrado: Ubicación global
+25/04/2026 07:37:19 a. m. - Detalles de la extensión...
+25/04/2026 07:37:19 a. m. - 	Identifier         : MssqlTools.SsmsTextSearch
+25/04/2026 07:37:19 a. m. - 	Name               : MSSQL Tools - SQL Text Search
+25/04/2026 07:37:19 a. m. - 	Author             : ravalosv@gmail.com
+25/04/2026 07:37:19 a. m. - 	Version            : 0.1.0
+25/04/2026 07:37:19 a. m. - 	Description        : Herramienta para buscar texto en la conexion activa o manual de SQL Server desde SSMS.
+25/04/2026 07:37:19 a. m. - 	Locale             : es-VE
+25/04/2026 07:37:19 a. m. - 	MoreInfoURL        : 
+25/04/2026 07:37:19 a. m. - 	InstalledByMSI     : False
+25/04/2026 07:37:19 a. m. - 	SupportedFrameworkVersionRange : [4.8.1,)
+25/04/2026 07:37:19 a. m. - 	SignatureState     : Unsigned
+25/04/2026 07:37:19 a. m. - 	Productos admitidos : 
+25/04/2026 07:37:19 a. m. - 		Microsoft.VisualStudio.Ssms
+25/04/2026 07:37:19 a. m. - 			Version : [21.0,23.0)
+25/04/2026 07:37:19 a. m. - 			ProductArchitecture : amd64
+25/04/2026 07:37:19 a. m. - 	Referencias        : 
+25/04/2026 07:37:19 a. m. - 	Requisitos previos : 
+25/04/2026 07:37:19 a. m. - 		-------------------------------------------------------
+25/04/2026 07:37:19 a. m. - 		Identifier   : Microsoft.VisualStudio.Component.CoreEditor
+25/04/2026 07:37:19 a. m. - 		Name         : Visual Studio core editor
+25/04/2026 07:37:19 a. m. - 		Version      : [17.0,)
+25/04/2026 07:37:19 a. m. - Detalles de la firma...
+25/04/2026 07:37:19 a. m. - 	Extension is not signed.
+25/04/2026 07:37:19 a. m. - Compatibility list file in server is same from local path.
+25/04/2026 07:37:19 a. m. - File content is not updated or not found while downloading the compatibility list file.
+25/04/2026 07:37:19 a. m. - Compatibility list file in server is same from local path.
+25/04/2026 07:37:19 a. m. - File content is not updated or not found while downloading the compatibility list file.
+25/04/2026 07:37:23 a. m. - Blocking processes:
+25/04/2026 07:37:23 a. m. - InstallProgressPage ChangeType: 'SingleInstall' operationCount: '4' Text: 'Instalando MSSQL Tools - SQL Text Search...'
+25/04/2026 07:37:23 a. m. - Se han seleccionado los siguientes productos de destino...
+25/04/2026 07:37:23 a. m. - 	SQL Server Management Studio 21
+25/04/2026 07:37:23 a. m. - 	SQL Server Management Studio 22
+25/04/2026 07:37:23 a. m. - Comenzando la instalación de la extensión en SQL Server Management Studio 21...
+25/04/2026 07:37:23 a. m. - Error de instalación: Microsoft.VisualStudio.ExtensionManager.MissingTargetFrameworkException: La extensión "MSSQL Tools - SQL Text Search" requiere una versión de .NET Framework que no está instalada.
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallUtilities.CheckForValidDotNetFramework(IExtension extension)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.ExtensionRequiresAdditionalOperationForInstall(IInstallableExtension extension, IInstalledExtensionList modifiedInstalledExtensionsList, Boolean isNestedExtension, InstallFlags flags, Boolean& performExtensionUpdate)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.InstallInternal(IInstallableExtension extension, InstallFlags installFlags, IDictionary`2 extensionsInstalledSoFar, List`1 extensionsUninstalledSoFar, IInstalledExtensionList modifiedInstalledExtensionsList, AsyncOperation asyncOp, IProgress`1 progress, Version targetedVsVersion)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.BeginInstall(IInstallableExtension installableExtension, InstallFlags installFlags, AsyncOperation asyncOp, Version targetedVsVersion)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.InstallWorker(IInstallableExtension extension, InstallFlags installFlags, AsyncOperation asyncOp)
+25/04/2026 07:37:23 a. m. - Comenzando la instalación de la extensión en SQL Server Management Studio 22...
+25/04/2026 07:37:23 a. m. - Allow incremental major version dependencies
+25/04/2026 07:37:23 a. m. - Error de instalación: Microsoft.VisualStudio.ExtensionManager.MissingTargetFrameworkException: La extensión "MSSQL Tools - SQL Text Search" requiere una versión de .NET Framework que no está instalada.
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallUtilities.CheckForValidDotNetFramework(IExtension extension)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.ExtensionRequiresAdditionalOperationForInstall(IInstallableExtension extension, IInstalledExtensionList modifiedInstalledExtensionsList, Boolean isNestedExtension, InstallFlags flags, Boolean& performExtensionUpdate)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.InstallInternal(IInstallableExtension extension, InstallFlags installFlags, IDictionary`2 extensionsInstalledSoFar, List`1 extensionsUninstalledSoFar, IInstalledExtensionList modifiedInstalledExtensionsList, AsyncOperation asyncOp, IProgress`1 progress, Version targetedVsVersion)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.BeginInstall(IInstallableExtension installableExtension, InstallFlags installFlags, AsyncOperation asyncOp, Version targetedVsVersion)
+   en Microsoft.VisualStudio.Extension.Management.ExtensionInstallModule.InstallWorker(IInstallableExtension extension, InstallFlags installFlags, AsyncOperation asyncOp)

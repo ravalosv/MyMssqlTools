@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Include href="KnownImageIds.vsct" />
+
+  <Commands package="guidTextSearchPackage">
+    <Groups>
+      <Group guid="guidOpenTextSearchCommandSet" id="ToolsMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidOpenTextSearchCommandSet" id="StandardToolbarGroup" priority="0x7000">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_TOOL_STANDARD" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="guidOpenTextSearchCommandSet" id="OpenTextSearchToolWindowCommandId" priority="0x0100" type="Button">
+        <Parent guid="guidOpenTextSearchCommandSet" id="ToolsMenuGroup" />
+        <Icon guid="ImageCatalogGuid" id="SearchMember" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Busqueda de texto SQL</ButtonText>
+          <LocCanonicalName>.Tools.BusquedaDeTextoSql</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <CommandPlacements>
+    <CommandPlacement guid="guidOpenTextSearchCommandSet" id="OpenTextSearchToolWindowCommandId" priority="0x0100">
+      <Parent guid="guidOpenTextSearchCommandSet" id="StandardToolbarGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
+
+  <Symbols>
+    <GuidSymbol name="guidTextSearchPackage" value="{5D4E1E20-6C7D-4D74-A5BE-5475F78556A1}" />
+    <GuidSymbol name="guidOpenTextSearchCommandSet" value="{6F26FC8B-D3A6-44AC-A530-4D53D0C30525}">
+      <IDSymbol name="ToolsMenuGroup" value="0x1020" />
+      <IDSymbol name="StandardToolbarGroup" value="0x1021" />
+      <IDSymbol name="OpenTextSearchToolWindowCommandId" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>
