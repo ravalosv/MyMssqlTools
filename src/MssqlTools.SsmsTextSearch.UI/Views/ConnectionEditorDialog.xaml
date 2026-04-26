@@ -2,12 +2,14 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Nueva conexion"
-        Width="980"
-        Height="230"
+        Width="720"
+        MinHeight="360"
         ResizeMode="NoResize"
+        SizeToContent="Height"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="12">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -15,72 +17,133 @@
 
         <TextBlock FontSize="16"
                    FontWeight="SemiBold"
-                   Text="Nueva conexion" />
+                   Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Title}" />
 
-        <Grid Grid.Row="1" Margin="0,12,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="180" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <Border Grid.Row="1"
+                Margin="0,12,0,12"
+                Padding="12"
+                Background="#FFF8F8F8"
+                BorderBrush="#FFDADADA"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <TextBlock Grid.Column="0" Text="Nombre" />
-            <TextBlock Grid.Column="1" Text="Servidor" />
-            <TextBlock Grid.Column="2" Text="Base de datos" />
-            <TextBlock Grid.Column="3" Text="Autenticacion" />
-            <TextBlock Grid.Column="4" Text="Usuario" />
-            <TextBlock Grid.Column="5" Text="Password" />
+                <StackPanel Grid.Row="0"
+                            Grid.ColumnSpan="2"
+                            Margin="0,0,0,12">
+                    <TextBlock Text="Nombre amigable" />
+                    <TextBox x:Name="ConnectionNameTextBox"
+                             Margin="0,4,0,0"
+                             ToolTip="Nombre para identificar la conexion en el historico"
+                             Text="{Binding ConnectionDisplayName, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
 
-            <TextBox Grid.Row="1"
-                     Grid.Column="0"
-                     Margin="0,4,8,0"
-                     Text="{Binding ConnectionDisplayName, UpdateSourceTrigger=PropertyChanged}" />
-            <TextBox Grid.Row="1"
-                     Grid.Column="1"
-                     Margin="0,4,8,0"
-                     Text="{Binding ServerName, UpdateSourceTrigger=PropertyChanged}" />
-            <TextBox Grid.Row="1"
-                     Grid.Column="2"
-                     Margin="0,4,8,0"
-                     Text="{Binding DatabaseName, UpdateSourceTrigger=PropertyChanged}" />
-            <ComboBox Grid.Row="1"
-                      Grid.Column="3"
-                      Margin="0,4,8,0"
-                      SelectedValue="{Binding AuthenticationType, UpdateSourceTrigger=PropertyChanged}"
-                      SelectedValuePath="Content">
-                <ComboBoxItem Content="Windows" />
-                <ComboBoxItem Content="Sql" />
-            </ComboBox>
-            <TextBox Grid.Row="1"
-                     Grid.Column="4"
-                     Margin="0,4,8,0"
-                     Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
-            <PasswordBox x:Name="PasswordInput"
-                         Grid.Row="1"
-                         Grid.Column="5"
-                         Margin="0,4,0,0"
-                         PasswordChanged="OnPasswordChanged" />
-        </Grid>
+                <StackPanel Grid.Row="1"
+                            Grid.Column="0"
+                            Margin="0,0,8,12">
+                    <TextBlock Text="Servidor" />
+                    <TextBox x:Name="ServerNameTextBox"
+                             Margin="0,4,0,0"
+                             Text="{Binding ServerName, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
 
-        <StackPanel Grid.Row="2"
+                <StackPanel Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="8,0,0,12">
+                    <TextBlock Text="Base de datos" />
+                    <TextBox Margin="0,4,0,0"
+                             Text="{Binding DatabaseName, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2"
+                            Grid.Column="0"
+                            Margin="0,0,8,12">
+                    <TextBlock Text="Autenticacion" />
+                    <ComboBox Margin="0,4,0,0"
+                              SelectedValue="{Binding AuthenticationType, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedValuePath="Content">
+                        <ComboBoxItem Content="Windows" />
+                        <ComboBoxItem Content="Sql" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="8,0,0,12">
+                    <TextBlock Text="Usuario" />
+                    <TextBox Margin="0,4,0,0"
+                             IsEnabled="{Binding IsSqlAuthentication}"
+                             Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="3"
+                            Grid.ColumnSpan="2">
+                    <TextBlock Text="Password" />
+                    <PasswordBox x:Name="PasswordInput"
+                                 Margin="0,4,0,0"
+                                 IsEnabled="{Binding IsSqlAuthentication}"
+                                 PasswordChanged="OnPasswordChanged" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Margin="0,0,0,12"
+                Padding="10,8"
+                BorderBrush="#FFDADADA"
+                BorderThickness="1">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasTestStatus}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Text="{Binding TestStatusMessage}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Foreground" Value="#FF0F6CBD" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasTestStatus}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsTestStatusError}" Value="True">
+                                <Setter Property="Foreground" Value="#FFC42B1C" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Border>
+
+        <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
             <Button Margin="0,0,8,0"
                     Padding="14,4"
                     Click="OnTestClick"
-                    Content="Test" />
+                    Content="Probar" />
             <Button Margin="0,0,8,0"
                     Padding="14,4"
+                    IsDefault="True"
+                    IsEnabled="{Binding CanSave}"
                     Click="OnSaveClick"
                     Content="Guardar" />
             <Button Padding="14,4"
+                    IsCancel="True"
                     Click="OnCancelClick"
                     Content="Cancelar" />
         </StackPanel>

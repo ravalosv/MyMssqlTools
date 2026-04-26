@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Media;
 using MssqlTools.SsmsTextSearch.Domain.Models;
 using MssqlTools.SsmsTextSearch.UI.ViewModels;
 
@@ -15,6 +18,9 @@ public partial class SearchToolWindowControl : UserControl
     private bool _resultsExpanded;
     private GridLength _resultsRowHeight = new(2, GridUnitType.Star);
     private GridLength _previewRowHeight = new(1, GridUnitType.Star);
+    private readonly List<int> _ddlMatchIndexes = [];
+    private int _currentDdlMatchIndex = -1;
+    private string _currentDdlText = string.Empty;
 
     public SearchToolWindowControl(SearchViewModel viewModel)
     {
@@ -22,6 +28,7 @@ public partial class SearchToolWindowControl : UserControl
         _viewModel = viewModel;
         DataContext = viewModel;
         Loaded += OnLoaded;
+        PreviewKeyDown += OnPreviewKeyDown;
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -36,6 +43,10 @@ public partial class SearchToolWindowControl : UserControl
         try
         {
             await _viewModel.InitializeAsync(CancellationToken.None);
+            if (_viewModel.HasVisibleConnection)
+            {
+                SearchTextBox.Focus();
+            }
         }
         catch
         {
@@ -156,50 +167,60 @@ public partial class SearchToolWindowControl : UserControl
     {
         if (string.IsNullOrWhiteSpace(_viewModel.SelectedResult?.Location))
         {
-            MessageBox.Show(
-                "Debe seleccionar un resultado con ubicacion.",
-                "Busqueda de texto",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            _viewModel.SetStatusMessage("Seleccione un resultado para copiar objeto.");
             return;
         }
 
         Clipboard.SetText(_viewModel.SelectedResult.Location);
+        _viewModel.SetStatusMessage("Objeto copiado al portapapeles.");
     }
 
     private void OnCopyDdlClick(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(_viewModel.SelectedResult?.DdlText))
         {
-            MessageBox.Show(
-                "El resultado seleccionado no contiene DDL disponible.",
-                "Busqueda de texto",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            _viewModel.SetStatusMessage("El resultado seleccionado no contiene DDL.");
             return;
         }
 
         Clipboard.SetText(NormalizeLineEndings(_viewModel.SelectedResult.DdlText));
+        _viewModel.SetStatusMessage("DDL copiado al portapapeles.");
     }
 
     private void OnCopyDmlClick(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(_viewModel.SelectedResult?.DmlText))
         {
-            MessageBox.Show(
-                "El resultado seleccionado no contiene DML disponible.",
-                "Busqueda de texto",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            _viewModel.SetStatusMessage("El resultado seleccionado no contiene DML.");
             return;
         }
 
         Clipboard.SetText(NormalizeLineEndings(_viewModel.SelectedResult.DmlText));
+        _viewModel.SetStatusMessage("DML copiado al portapapeles.");
     }
 
     private void OnResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         SelectBestScriptTab(_viewModel.SelectedResult);
+        RefreshDdlPreviewDocument();
+        RefreshDdlSearchMatches(selectFirstMatch: !string.IsNullOrWhiteSpace(DdlSearchTextBox.Text));
+    }
+
+    private async void OnResultsDataGridMouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (_viewModel.SelectedResult is null)
+        {
+            return;
+        }
+
+        DependencyObject? source = e.OriginalSource as DependencyObject;
+        DataGridRow? row = FindVisualParent<DataGridRow>(source);
+        if (row is null)
+        {
+            return;
+        }
+
+        await _viewModel.TrySelectResultInObjectExplorerAsync(CancellationToken.None);
     }
 
     private void OnToggleResultsPanelClick(object sender, RoutedEventArgs e)
@@ -255,6 +276,7 @@ public partial class SearchToolWindowControl : UserControl
         if (result is null)
         {
             ScriptTabControl.SelectedItem = DdlTab;
+            RefreshDdlPreviewDocument();
             return;
         }
 
@@ -274,11 +296,281 @@ public partial class SearchToolWindowControl : UserControl
         }
 
         ScriptTabControl.SelectedItem = DdlTab;
+        RefreshDdlPreviewDocument();
     }
 
     private static bool PreferDml(SearchResultItem result)
     {
         return string.Equals(result.MatchType, "COLUMN", StringComparison.OrdinalIgnoreCase)
             || string.Equals(result.MatchType, "OBJECT_NAME", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.F)
+        {
+            if (ScriptTabControl.SelectedItem == DdlTab && DdlPreviewTextBox.IsKeyboardFocusWithin)
+            {
+                DdlSearchTextBox.Focus();
+                DdlSearchTextBox.SelectAll();
+            }
+            else
+            {
+                SearchTextBox.Focus();
+                SearchTextBox.SelectAll();
+            }
+
+            e.Handled = true;
+            return;
+        }
+
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D1)
+        {
+            ScriptTabControl.SelectedItem = DdlTab;
+            e.Handled = true;
+            return;
+        }
+
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D2)
+        {
+            ScriptTabControl.SelectedItem = DmlTab;
+            e.Handled = true;
+            return;
+        }
+
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.C)
+        {
+            if (ResultsDataGrid.IsKeyboardFocusWithin && _viewModel.CanCopyObject)
+            {
+                Clipboard.SetText(_viewModel.SelectedResult!.Location);
+                _viewModel.SetStatusMessage("Objeto copiado al portapapeles.");
+                e.Handled = true;
+            }
+        }
+    }
+
+    private void OnDdlSearchTextChanged(object sender, TextChangedEventArgs e)
+    {
+        RefreshDdlSearchMatches(selectFirstMatch: true);
+    }
+
+    private void OnDdlSearchTextBoxKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter)
+        {
+            return;
+        }
+
+        e.Handled = true;
+
+        if ((Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)
+        {
+            NavigateDdlMatch(-1, focusPreview: false);
+            return;
+        }
+
+        NavigateDdlMatch(1, focusPreview: false);
+    }
+
+    private void OnFindPreviousDdlClick(object sender, RoutedEventArgs e)
+    {
+        NavigateDdlMatch(-1, focusPreview: true);
+    }
+
+    private void OnFindNextDdlClick(object sender, RoutedEventArgs e)
+    {
+        NavigateDdlMatch(1, focusPreview: true);
+    }
+
+    private void RefreshDdlSearchMatches(bool selectFirstMatch)
+    {
+        _ddlMatchIndexes.Clear();
+        _currentDdlMatchIndex = -1;
+
+        string searchText = DdlSearchTextBox.Text;
+        string ddlText = _currentDdlText;
+        if (string.IsNullOrWhiteSpace(searchText) || string.IsNullOrEmpty(ddlText))
+        {
+            RefreshDdlHighlights(focusPreview: false);
+            UpdateDdlSearchCounter();
+            return;
+        }
+
+        int startIndex = 0;
+        while (startIndex < ddlText.Length)
+        {
+            int matchIndex = ddlText.IndexOf(searchText, startIndex, StringComparison.OrdinalIgnoreCase);
+            if (matchIndex < 0)
+            {
+                break;
+            }
+
+            _ddlMatchIndexes.Add(matchIndex);
+            startIndex = matchIndex + Math.Max(searchText.Length, 1);
+        }
+
+        if (_ddlMatchIndexes.Count == 0)
+        {
+            RefreshDdlHighlights(focusPreview: false);
+            UpdateDdlSearchCounter();
+            _viewModel.SetStatusMessage("No se encontraron coincidencias en el DDL.");
+            return;
+        }
+
+        if (selectFirstMatch)
+        {
+            _currentDdlMatchIndex = 0;
+            RefreshDdlHighlights(focusPreview: false);
+            UpdateDdlSearchCounter();
+            return;
+        }
+
+        RefreshDdlHighlights(focusPreview: false);
+        UpdateDdlSearchCounter();
+    }
+
+    private void NavigateDdlMatch(int direction, bool focusPreview)
+    {
+        if (_ddlMatchIndexes.Count == 0)
+        {
+            RefreshDdlSearchMatches(selectFirstMatch: true);
+            return;
+        }
+
+        _currentDdlMatchIndex = _currentDdlMatchIndex < 0
+            ? 0
+            : (_currentDdlMatchIndex + direction + _ddlMatchIndexes.Count) % _ddlMatchIndexes.Count;
+
+        SelectCurrentDdlMatch(focusPreview);
+    }
+
+    private void SelectCurrentDdlMatch(bool focusPreview)
+    {
+        if (_currentDdlMatchIndex < 0 || _currentDdlMatchIndex >= _ddlMatchIndexes.Count)
+        {
+            RefreshDdlHighlights(focusPreview: false);
+            UpdateDdlSearchCounter();
+            return;
+        }
+
+        RefreshDdlHighlights(focusPreview);
+        UpdateDdlSearchCounter();
+        _viewModel.SetStatusMessage($"Coincidencia {_currentDdlMatchIndex + 1} de {_ddlMatchIndexes.Count} en DDL.");
+    }
+
+    private void UpdateDdlSearchCounter()
+    {
+        int current = _currentDdlMatchIndex >= 0 ? _currentDdlMatchIndex + 1 : 0;
+        DdlSearchCountTextBlock.Text = $"{current} de {_ddlMatchIndexes.Count}";
+    }
+
+    private void RefreshDdlPreviewDocument()
+    {
+        string ddlText = _viewModel.SelectedResult?.DdlText ?? string.Empty;
+        _currentDdlText = NormalizeLineEndings(ddlText);
+        DdlPreviewTextBox.Document = BuildDdlDocument(_currentDdlText);
+    }
+
+    private static FlowDocument BuildDdlDocument(string ddlText)
+    {
+        var paragraph = new Paragraph
+        {
+            Margin = new Thickness(0)
+        };
+        paragraph.Inlines.Add(new Run(ddlText));
+
+        return new FlowDocument(paragraph)
+        {
+            PagePadding = new Thickness(0),
+            FontFamily = new FontFamily("Consolas")
+        };
+    }
+
+    private void RefreshDdlHighlights(bool focusPreview)
+    {
+        DdlPreviewTextBox.Document = BuildDdlDocument(_currentDdlText);
+        if (_ddlMatchIndexes.Count == 0)
+        {
+            return;
+        }
+
+        TextRange wholeRange = new(DdlPreviewTextBox.Document.ContentStart, DdlPreviewTextBox.Document.ContentEnd);
+        wholeRange.ApplyPropertyValue(TextElement.BackgroundProperty, Brushes.Transparent);
+
+        int matchLength = DdlSearchTextBox.Text.Length;
+        for (int i = 0; i < _ddlMatchIndexes.Count; i++)
+        {
+            TextPointer matchStart = GetTextPointerAtOffset(DdlPreviewTextBox.Document.ContentStart, _ddlMatchIndexes[i]);
+            TextPointer end = GetTextPointerAtOffset(matchStart, matchLength);
+            if (matchStart is null || end is null)
+            {
+                continue;
+            }
+
+            var range = new TextRange(matchStart, end);
+            range.ApplyPropertyValue(
+                TextElement.BackgroundProperty,
+                i == _currentDdlMatchIndex ? Brushes.Orange : Brushes.Yellow);
+        }
+
+        TextPointer start = GetTextPointerAtOffset(DdlPreviewTextBox.Document.ContentStart, _ddlMatchIndexes[_currentDdlMatchIndex]);
+        if (start is not null)
+        {
+            DdlPreviewTextBox.Selection.Select(start, start);
+            DdlPreviewTextBox.CaretPosition = start;
+            if (focusPreview)
+            {
+                DdlPreviewTextBox.Focus();
+            }
+
+            DdlPreviewTextBox.CaretPosition.Paragraph?.BringIntoView();
+        }
+    }
+
+    private static TextPointer GetTextPointerAtOffset(TextPointer start, int offset)
+    {
+        TextPointer navigator = start;
+        int charsRemaining = Math.Max(offset, 0);
+
+        while (navigator is not null)
+        {
+            if (navigator.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.Text)
+            {
+                string textRun = navigator.GetTextInRun(LogicalDirection.Forward);
+                if (charsRemaining <= textRun.Length)
+                {
+                    return navigator.GetPositionAtOffset(charsRemaining, LogicalDirection.Forward) ?? navigator;
+                }
+
+                charsRemaining -= textRun.Length;
+            }
+
+            TextPointer next = navigator.GetNextContextPosition(LogicalDirection.Forward);
+            if (next is null)
+            {
+                break;
+            }
+
+            navigator = next;
+        }
+
+        return start.DocumentEnd;
+    }
+
+    private static T? FindVisualParent<T>(DependencyObject? source)
+        where T : DependencyObject
+    {
+        DependencyObject? current = source;
+        while (current is not null)
+        {
+            if (current is T typed)
+            {
+                return typed;
+            }
+
+            current = VisualTreeHelper.GetParent(current);
+        }
+
+        return null;
     }
 }

@@ -4,7 +4,7 @@
                  xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Id="MssqlTools.SsmsTextSearch"
-              Version="0.1.12"
+              Version="0.1.25"
               Language="es-VE"
               Publisher="ravalosv@gmail.com" />
     <DisplayName>MSSQL Tools - SQL Text Search</DisplayName>

@@ -18,6 +18,7 @@ public partial class ConnectionEditorDialog : Window
         DataContext = _viewModel;
         Title = title;
         PasswordInput.Password = _viewModel.Password;
+        Loaded += OnLoaded;
     }
 
     public ConnectionContext? SavedConnection { get; private set; }
@@ -80,6 +81,7 @@ public partial class ConnectionEditorDialog : Window
     private void OnPasswordChanged(object sender, RoutedEventArgs e)
     {
         _viewModel.Password = PasswordInput.Password;
+        _viewModel.ClearTestStatus();
     }
 
     private async void OnTestClick(object sender, RoutedEventArgs e)
@@ -93,19 +95,11 @@ public partial class ConnectionEditorDialog : Window
         try
         {
             await TestConnectionAsync(connection);
-            MessageBox.Show(
-                "Conexion exitosa.",
-                Title,
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            _viewModel.SetTestStatus("Conexion exitosa.", isError: false);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                ex.Message,
-                Title,
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
+            _viewModel.SetTestStatus(ex.Message, isError: true);
         }
     }
 
@@ -178,5 +172,23 @@ public partial class ConnectionEditorDialog : Window
         {
             await sqlConnection.OpenAsync();
         }
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_viewModel.ServerName))
+        {
+            ServerNameTextBox.Focus();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_viewModel.ConnectionDisplayName))
+        {
+            ConnectionNameTextBox.Focus();
+            return;
+        }
+
+        ConnectionNameTextBox.Focus();
+        ConnectionNameTextBox.SelectAll();
     }
 }

@@ -2,10 +2,23 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:imaging="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.Imaging"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:theming="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Imaging"
+             xmlns:utilities="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Utilities"
+             xmlns:catalog="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.ImageCatalog"
              mc:Ignorable="d"
+             Focusable="True"
              d:DesignHeight="650"
              d:DesignWidth="1000">
+    <UserControl.Resources>
+        <utilities:BrushToColorConverter x:Key="BrushToColorConverter" />
+        <Style x:Key="GridCellTextStyle" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="ToolTip" Value="{Binding}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -19,50 +32,51 @@
 
         <TextBlock FontSize="18"
                    FontWeight="SemiBold"
-                   Text="Busqueda de texto en base de datos" />
+                   Text="Busqueda de texto SQL Server" />
 
-        <Grid Grid.Row="1" Margin="0,12,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <DockPanel Grid.Row="1"
+                   Margin="0,12,0,12"
+                   LastChildFill="True">
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Margin="0,0,8,0"
+                        Padding="12,4"
+                        Click="OnNewConnectionClick"
+                        Content="Nueva conexion" />
+                <Button Margin="0,0,8,0"
+                        Padding="12,4"
+                        IsEnabled="{Binding HasSelectedSavedConnection}"
+                        Click="OnEditConnectionClick"
+                        Content="Editar" />
+                <Button Padding="12,4"
+                        IsEnabled="{Binding HasSelectedSavedConnection}"
+                        Click="OnDeleteConnectionClick"
+                        Content="Eliminar" />
+            </StackPanel>
 
-            <TextBlock Grid.Column="0"
-                       Margin="0,0,8,0"
-                       VerticalAlignment="Center"
-                       Text="Conexion guardada" />
-            <ComboBox Grid.Column="1"
-                      Margin="0,0,8,0"
-                      DisplayMemberPath="DisplayText"
-                      ItemsSource="{Binding SavedConnections}"
-                      SelectedItem="{Binding SelectedSavedConnection, Mode=TwoWay}" />
-            <Button Grid.Column="2"
-                    Margin="0,0,8,0"
-                    Padding="12,4"
-                    Click="OnNewConnectionClick"
-                    Content="Nueva conexion" />
-            <Button Grid.Column="3"
-                    Margin="0,0,8,0"
-                    Padding="12,4"
-                    IsEnabled="{Binding HasSelectedSavedConnection}"
-                    Click="OnEditConnectionClick"
-                    Content="Editar" />
-            <Button Grid.Column="4"
-                    Padding="12,4"
-                    IsEnabled="{Binding HasSelectedSavedConnection}"
-                    Click="OnDeleteConnectionClick"
-                    Content="Eliminar" />
-        </Grid>
+            <Grid Margin="0,0,12,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Conexion" />
+                <ComboBox Grid.Row="1"
+                          Margin="0,4,0,0"
+                          DisplayMemberPath="DisplayText"
+                          ItemsSource="{Binding SavedConnections}"
+                          SelectedItem="{Binding SelectedSavedConnection, Mode=TwoWay}" />
+            </Grid>
+        </DockPanel>
 
         <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
@@ -71,59 +85,115 @@
             <TextBox Grid.Column="0"
                      x:Name="SearchTextBox"
                      Margin="0,0,8,0"
+                     ToolTip="Buscar nombre de objeto, columna o texto SQL. Atajo: Ctrl+F"
                      KeyDown="OnSearchTextBoxKeyDown"
+                     VerticalAlignment="Center"
                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-            <CheckBox Grid.Column="1"
-                      Margin="0,0,8,0"
-                      VerticalAlignment="Center"
-                      Content="Columnas"
-                      IsChecked="{Binding IncludeColumns}" />
-            <CheckBox Grid.Column="2"
-                      Margin="0,0,8,0"
-                      VerticalAlignment="Center"
-                      Content="Definiciones"
-                      IsChecked="{Binding IncludeDefinitions}" />
-            <CheckBox Grid.Column="3"
-                      Margin="0,0,8,0"
-                      VerticalAlignment="Center"
-                      Content="Case sensitive"
-                      IsChecked="{Binding CaseSensitive}" />
-            <TextBox Grid.Column="4"
-                     Width="70"
-                     Margin="0,0,8,0"
-                     Text="{Binding MaxResults, UpdateSourceTrigger=PropertyChanged}" />
-            <Button Grid.Column="5"
+            <Button Grid.Column="1"
                     Margin="0,0,8,0"
                     Padding="12,4"
+                    IsEnabled="{Binding CanSearch}"
                     Click="OnSearchClick"
+                    VerticalAlignment="Center"
                     Content="Buscar" />
-            <StackPanel Grid.Column="6" Orientation="Horizontal">
-                <Button Margin="0,0,8,0"
-                        Padding="12,4"
-                        Click="OnToggleResultsPanelClick"
-                        Content="Expandir resultados" />
-                <Button Margin="0,0,8,0"
-                        Padding="12,4"
-                        Click="OnCopyLocationClick"
-                        Content="Copiar objeto" />
-            </StackPanel>
+            <TextBlock Grid.Column="2"
+                       Margin="0,0,8,0"
+                       VerticalAlignment="Center"
+                       Text="Max. resultados" />
+            <TextBox Grid.Column="3"
+                     Width="72"
+                     VerticalAlignment="Center"
+                     Text="{Binding MaxResults, UpdateSourceTrigger=PropertyChanged}" />
+
+            <DockPanel Grid.Row="1"
+                       Grid.ColumnSpan="4"
+                       Margin="0,8,0,0"
+                       LastChildFill="False">
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button Margin="0,0,8,0"
+                            Padding="12,4"
+                            Click="OnToggleResultsPanelClick"
+                            Content="Expandir resultados" />
+                    <Button Padding="12,4"
+                            IsEnabled="{Binding CanCopyObject}"
+                            ToolTip="Copiar objeto seleccionado"
+                            Click="OnCopyLocationClick"
+                            Content="Copiar objeto" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Content="Columnas"
+                              IsChecked="{Binding IncludeColumns}" />
+                    <CheckBox Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Content="Definiciones"
+                              IsChecked="{Binding IncludeDefinitions}" />
+                    <CheckBox VerticalAlignment="Center"
+                              Content="Mayus./minus."
+                              IsChecked="{Binding CaseSensitive}" />
+                </StackPanel>
+            </DockPanel>
         </Grid>
 
-        <DataGrid Grid.Row="3"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  ItemsSource="{Binding Results}"
-                  SelectionChanged="OnResultsSelectionChanged"
-                  SelectedItem="{Binding SelectedResult, Mode=TwoWay}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding MatchType}" Header="Tipo Match" Width="120" />
-                <DataGridTextColumn Binding="{Binding ObjectType}" Header="Tipo Objeto" Width="150" />
-                <DataGridTextColumn Binding="{Binding SchemaName}" Header="Schema" Width="120" />
-                <DataGridTextColumn Binding="{Binding ObjectName}" Header="Objeto" Width="180" />
-                <DataGridTextColumn Binding="{Binding MatchText}" Header="Texto" Width="160" />
-                <DataGridTextColumn Binding="{Binding Location}" Header="Ubicacion" Width="220" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <Grid Grid.Row="3">
+            <DataGrid x:Name="ResultsDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      ItemsSource="{Binding Results}"
+                      MouseDoubleClick="OnResultsDataGridMouseDoubleClick"
+                      SelectionChanged="OnResultsSelectionChanged"
+                      SelectedItem="{Binding SelectedResult, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding MatchType}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Tipo match"
+                                        Width="120" />
+                    <DataGridTextColumn Binding="{Binding ObjectType}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Tipo objeto"
+                                        Width="150" />
+                    <DataGridTextColumn Binding="{Binding SchemaName}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Schema"
+                                        Width="120" />
+                    <DataGridTextColumn Binding="{Binding ObjectName}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Objeto"
+                                        Width="180" />
+                    <DataGridTextColumn Binding="{Binding MatchText}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Texto"
+                                        Width="*" />
+                    <DataGridTextColumn Binding="{Binding Location}"
+                                        ElementStyle="{StaticResource GridCellTextStyle}"
+                                        Header="Ubicacion"
+                                        Width="220" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Padding="16"
+                    Background="#CCFFFFFF"
+                    BorderBrush="#FFDADADA"
+                    BorderThickness="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Results.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Text="Sin resultados. Pruebe otro texto o ajuste los filtros." />
+            </Border>
+        </Grid>
 
         <GridSplitter Grid.Row="4"
                       Height="6"
@@ -138,38 +208,137 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <DockPanel Grid.Row="0" Margin="0,0,0,8" LastChildFill="False">
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,8" LastChildFill="True">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Margin="0,0,8,0"
                             Padding="12,4"
+                            IsEnabled="{Binding CanCopyDdl}"
+                            ToolTip="Atajo: Ctrl+1 para ir a DDL"
                             Click="OnCopyDdlClick"
                             Content="Copiar DDL" />
                     <Button Padding="12,4"
+                            IsEnabled="{Binding CanCopyDml}"
+                            ToolTip="Atajo: Ctrl+2 para ir a DML"
                             Click="OnCopyDmlClick"
                             Content="Copiar DML" />
                 </StackPanel>
+
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock FontWeight="SemiBold"
+                               Text="{Binding PreviewTitle}" />
+                    <TextBlock Margin="0,2,0,0"
+                               Text="{Binding PreviewDetail}" />
+                </StackPanel>
             </DockPanel>
+
+            <TextBlock Grid.Row="1"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Text="Seleccione un resultado para ver el preview.">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasSelectedResult}" Value="False">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
             <TabControl x:Name="ScriptTabControl" Grid.Row="1">
+                <TabControl.Style>
+                    <Style TargetType="TabControl">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasSelectedResult}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TabControl.Style>
                 <TabItem x:Name="DdlTab" Header="DDL">
-                <TextBox IsReadOnly="True"
-                         AcceptsReturn="True"
-                         AcceptsTab="True"
-                         HorizontalScrollBarVisibility="Auto"
-                         VerticalScrollBarVisibility="Auto"
-                         TextWrapping="NoWrap"
-                         FontFamily="Consolas"
-                         Text="{Binding SelectedResult.DdlText, TargetNullValue=''}" />
-            </TabItem>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,8" LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Right"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        theming:ImageThemingUtilities.ImageBackgroundColor="{Binding Background, RelativeSource={RelativeSource Self}, Converter={StaticResource BrushToColorConverter}}">
+                                <TextBlock x:Name="DdlSearchCountTextBlock"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           Text="0 de 0" />
+                                <Button Margin="0,0,8,0"
+                                        Padding="12,4"
+                                        Click="OnFindPreviousDdlClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <imaging:CrispImage Width="16"
+                                                            Height="16"
+                                                            Margin="0,0,6,0"
+                                                            Moniker="{x:Static catalog:KnownMonikers.FindPrevious}" />
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="Anterior" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Padding="12,4"
+                                        Click="OnFindNextDdlClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <imaging:CrispImage Width="16"
+                                                            Height="16"
+                                                            Margin="0,0,6,0"
+                                                            Moniker="{x:Static catalog:KnownMonikers.FindNext}" />
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="Siguiente" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <Grid Margin="0,0,12,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Buscar en DDL" />
+                                <TextBox Grid.Row="1"
+                                         x:Name="DdlSearchTextBox"
+                                         Margin="0,4,0,0"
+                                         ToolTip="Escriba para buscar en el DDL. Enter siguiente, Shift+Enter anterior"
+                                         TextChanged="OnDdlSearchTextChanged"
+                                         KeyDown="OnDdlSearchTextBoxKeyDown" />
+                            </Grid>
+                        </DockPanel>
+
+                        <RichTextBox Grid.Row="1"
+                                     x:Name="DdlPreviewTextBox"
+                                     IsReadOnly="True"
+                                     IsDocumentEnabled="False"
+                                     VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Auto"
+                                     Padding="8"
+                                     Background="#FFF8F8F8"
+                                     FontFamily="Consolas" />
+                    </Grid>
+                </TabItem>
                 <TabItem x:Name="DmlTab" Header="DML">
-                <TextBox IsReadOnly="True"
-                         AcceptsReturn="True"
-                         AcceptsTab="True"
-                         HorizontalScrollBarVisibility="Auto"
-                         VerticalScrollBarVisibility="Auto"
-                         TextWrapping="NoWrap"
-                         FontFamily="Consolas"
-                         Text="{Binding SelectedResult.DmlText, TargetNullValue=''}" />
-            </TabItem>
+                    <TextBox IsReadOnly="True"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             HorizontalScrollBarVisibility="Auto"
+                             VerticalScrollBarVisibility="Auto"
+                             Padding="8"
+                             Background="#FFF8F8F8"
+                             TextWrapping="NoWrap"
+                             FontFamily="Consolas"
+                             Text="{Binding SelectedResult.DmlText, TargetNullValue=''}" />
+                </TabItem>
             </TabControl>
         </Grid>
 

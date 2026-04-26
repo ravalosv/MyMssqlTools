@@ -17,7 +17,7 @@
     <Buttons>
       <Button guid="guidOpenTextSearchCommandSet" id="OpenTextSearchToolWindowCommandId" priority="0x0100" type="Button">
         <Parent guid="guidOpenTextSearchCommandSet" id="ToolsMenuGroup" />
-        <Icon guid="ImageCatalogGuid" id="SearchMember" />
+        <Icon guid="ImageCatalogGuid" id="Search" />
         <CommandFlag>IconIsMoniker</CommandFlag>
         <Strings>
           <ButtonText>Busqueda de texto SQL</ButtonText>

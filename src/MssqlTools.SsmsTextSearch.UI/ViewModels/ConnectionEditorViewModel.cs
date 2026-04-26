@@ -14,6 +14,8 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
     private string _authenticationType = "Windows";
     private string _userName = string.Empty;
     private string _password = string.Empty;
+    private string _testStatusMessage = string.Empty;
+    private bool _isTestStatusError;
 
     public ConnectionEditorViewModel(ConnectionContext? source = null)
     {
@@ -45,6 +47,7 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
 
             _connectionDisplayName = value;
             OnPropertyChanged();
+            ClearTestStatus();
         }
     }
 
@@ -60,6 +63,8 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
 
             _serverName = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSave));
+            ClearTestStatus();
         }
     }
 
@@ -75,6 +80,8 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
 
             _databaseName = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSave));
+            ClearTestStatus();
         }
     }
 
@@ -90,6 +97,9 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
 
             _authenticationType = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(IsSqlAuthentication));
+            OnPropertyChanged(nameof(CanSave));
+            ClearTestStatus();
         }
     }
 
@@ -105,6 +115,8 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
 
             _userName = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSave));
+            ClearTestStatus();
         }
     }
 
@@ -119,6 +131,49 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
             }
 
             _password = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSave));
+            ClearTestStatus();
+        }
+    }
+
+    public bool IsSqlAuthentication => !string.Equals(AuthenticationType, "Windows", StringComparison.OrdinalIgnoreCase);
+
+    public bool CanSave =>
+        !string.IsNullOrWhiteSpace(ServerName)
+        && !string.IsNullOrWhiteSpace(DatabaseName)
+        && (!IsSqlAuthentication
+            || (!string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrWhiteSpace(Password)));
+
+    public string TestStatusMessage
+    {
+        get => _testStatusMessage;
+        private set
+        {
+            if (_testStatusMessage == value)
+            {
+                return;
+            }
+
+            _testStatusMessage = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasTestStatus));
+        }
+    }
+
+    public bool HasTestStatus => !string.IsNullOrWhiteSpace(TestStatusMessage);
+
+    public bool IsTestStatusError
+    {
+        get => _isTestStatusError;
+        private set
+        {
+            if (_isTestStatusError == value)
+            {
+                return;
+            }
+
+            _isTestStatusError = value;
             OnPropertyChanged();
         }
     }
@@ -137,6 +192,18 @@ public sealed class ConnectionEditorViewModel : INotifyPropertyChanged
             Source = ConnectionContextSource.SavedConnection,
             IsFromActiveEditor = false
         };
+    }
+
+    public void SetTestStatus(string message, bool isError)
+    {
+        IsTestStatusError = isError;
+        TestStatusMessage = message;
+    }
+
+    public void ClearTestStatus()
+    {
+        TestStatusMessage = string.Empty;
+        IsTestStatusError = false;
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

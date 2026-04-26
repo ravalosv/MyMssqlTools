@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -15,6 +16,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     private readonly ISearchDatabaseTextUseCase _searchDatabaseTextUseCase;
     private readonly IConnectionContextProvider? _connectionContextProvider;
     private readonly IConnectionPersistenceService? _connectionPersistenceService;
+    private readonly IObjectExplorerNavigator? _objectExplorerNavigator;
     private string _searchText = string.Empty;
     private string _statusMessage = "Pantalla cargada. Puede usar conexion activa o una conexion guardada.";
     private bool _includeColumns = true;
@@ -28,12 +30,15 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     public SearchViewModel(
         ISearchDatabaseTextUseCase searchDatabaseTextUseCase,
         IConnectionContextProvider? connectionContextProvider = null,
-        IConnectionPersistenceService? connectionPersistenceService = null)
+        IConnectionPersistenceService? connectionPersistenceService = null,
+        IObjectExplorerNavigator? objectExplorerNavigator = null)
     {
         _searchDatabaseTextUseCase = searchDatabaseTextUseCase;
         _connectionContextProvider = connectionContextProvider;
         _connectionPersistenceService = connectionPersistenceService;
+        _objectExplorerNavigator = objectExplorerNavigator;
         Results = new ObservableCollection<SearchResultItem>();
+        Results.CollectionChanged += OnResultsCollectionChanged;
         SavedConnections = new ObservableCollection<ConnectionContext>();
     }
 
@@ -51,6 +56,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
             _searchText = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSearch));
         }
     }
 
@@ -141,6 +147,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
             _currentConnection = value;
             OnPropertyChanged();
+            RaiseConnectionStateChanged();
         }
     }
 
@@ -157,6 +164,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             _selectedSavedConnection = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasSelectedSavedConnection));
+            RaiseConnectionStateChanged();
             UpdateSelectionStatus();
         }
     }
@@ -173,6 +181,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
             _selectedResult = value;
             OnPropertyChanged();
+            RaiseSelectedResultStateChanged();
         }
     }
 
@@ -181,6 +190,44 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     public ObservableCollection<ConnectionContext> SavedConnections { get; }
 
     public bool HasSelectedSavedConnection => SelectedSavedConnection is not null;
+
+    public bool HasVisibleConnection => GetVisibleConnection() is not null;
+
+    public string VisibleConnectionTitle => SelectedSavedConnection is not null
+        ? "Conexion guardada seleccionada"
+        : CurrentConnection is not null
+            ? "Conexion activa detectada"
+            : "Sin conexion disponible";
+
+    public string VisibleConnectionDetail => GetVisibleConnection()?.ToDisplayText()
+        ?? "Use 'Nueva conexion' para agregar o guardar una conexion.";
+
+    public bool CanSearch => !string.IsNullOrWhiteSpace(SearchText);
+
+    public bool CanCopyObject => !string.IsNullOrWhiteSpace(SelectedResult?.Location);
+
+    public bool CanCopyDdl => !string.IsNullOrWhiteSpace(SelectedResult?.DdlText);
+
+    public bool CanCopyDml => !string.IsNullOrWhiteSpace(SelectedResult?.DmlText);
+
+    public bool HasSelectedResult => SelectedResult is not null;
+
+    public string PreviewTitle => SelectedResult is null
+        ? "Seleccione un resultado"
+        : $"{SelectedResult.SchemaName}.{SelectedResult.ObjectName}";
+
+    public string PreviewDetail
+    {
+        get
+        {
+            if (SelectedResult is null)
+            {
+                return "Seleccione una fila para ver DDL y DML.";
+            }
+
+            return $"{SelectedResult.ObjectType} | Match: {SelectedResult.MatchType}";
+        }
+    }
 
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
@@ -300,6 +347,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
         SearchResponse response = await _searchDatabaseTextUseCase.ExecuteAsync(request, cancellationToken);
 
+        SelectedResult = null;
         Results.Clear();
         foreach (SearchResultItem item in response.Items)
         {
@@ -314,6 +362,44 @@ public sealed class SearchViewModel : INotifyPropertyChanged
         };
 
         StatusMessage = $"{response.TotalCount} resultado(s) en {response.ConnectionUsed.ToDisplayText()} ({sourceText})";
+    }
+
+    public void SetStatusMessage(string message)
+    {
+        StatusMessage = message;
+    }
+
+    public async Task<bool> TrySelectResultInObjectExplorerAsync(CancellationToken cancellationToken)
+    {
+        if (_objectExplorerNavigator is null)
+        {
+            StatusMessage = "Navegacion a Object Explorer no disponible.";
+            return false;
+        }
+
+        if (SelectedResult is null)
+        {
+            StatusMessage = "Seleccione un resultado.";
+            return false;
+        }
+
+        ConnectionContext? connection = GetVisibleConnection();
+        if (connection is null || !HasUsableConnection(connection))
+        {
+            StatusMessage = "No hay conexion disponible para ubicar el objeto en Object Explorer.";
+            return false;
+        }
+
+        bool selected = await _objectExplorerNavigator.TrySelectObjectAsync(
+            CloneConnection(connection),
+            SelectedResult,
+            cancellationToken);
+
+        StatusMessage = selected
+            ? $"Objeto seleccionado en Object Explorer: {SelectedResult.SchemaName}.{SelectedResult.ObjectName}"
+            : $"No se pudo seleccionar en Object Explorer: {SelectedResult.SchemaName}.{SelectedResult.ObjectName}";
+
+        return selected;
     }
 
     private async Task LoadSavedConnectionsAsync(CancellationToken cancellationToken)
@@ -428,6 +514,33 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             Source = source.Source,
             IsFromActiveEditor = source.IsFromActiveEditor
         };
+    }
+
+    private ConnectionContext? GetVisibleConnection()
+    {
+        return SelectedSavedConnection ?? CurrentConnection;
+    }
+
+    private void RaiseConnectionStateChanged()
+    {
+        OnPropertyChanged(nameof(HasVisibleConnection));
+        OnPropertyChanged(nameof(VisibleConnectionTitle));
+        OnPropertyChanged(nameof(VisibleConnectionDetail));
+    }
+
+    private void RaiseSelectedResultStateChanged()
+    {
+        OnPropertyChanged(nameof(CanCopyObject));
+        OnPropertyChanged(nameof(CanCopyDdl));
+        OnPropertyChanged(nameof(CanCopyDml));
+        OnPropertyChanged(nameof(HasSelectedResult));
+        OnPropertyChanged(nameof(PreviewTitle));
+        OnPropertyChanged(nameof(PreviewDetail));
+    }
+
+    private void OnResultsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(Results));
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

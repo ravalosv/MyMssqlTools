@@ -22,9 +22,10 @@ public sealed class TextSearchToolWindowPane : ToolWindowPane
         var connectionProvider = new ConnectionContextProvider(
             connectionResolver,
             connectionPersistence);
+        var objectExplorerNavigator = new SsmsObjectExplorerNavigator();
         var searchService = new SqlServerDatabaseTextSearchService();
         var useCase = new SearchDatabaseTextUseCase(searchService);
-        var viewModel = new SearchViewModel(useCase, connectionProvider, connectionPersistence);
+        var viewModel = new SearchViewModel(useCase, connectionProvider, connectionPersistence, objectExplorerNavigator);
 
         Content = new SearchToolWindowControl(viewModel);
     }
