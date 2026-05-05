@@ -33,7 +33,12 @@ SELECT
     os.DdlText,
     os.DmlText
 FROM ObjectScripts os
-WHERE {objectExpression} LIKE '%' + {searchParameter} + '%'");
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM SearchTerms st
+    WHERE {objectExpression} NOT LIKE N'%' + st.Term + N'%'
+)");
 
         if (includeColumns)
         {
@@ -49,7 +54,12 @@ SELECT
     os.DmlText
 FROM sys.columns c
 INNER JOIN ObjectScripts os ON os.ObjectId = c.object_id
-WHERE {columnExpression} LIKE '%' + {searchParameter} + '%'
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM SearchTerms st
+    WHERE {columnExpression} NOT LIKE N'%' + st.Term + N'%'
+)
   AND os.ObjectCode IN ('U', 'V', 'TF', 'IF')");
         }
 
@@ -66,7 +76,12 @@ SELECT
     os.DdlText,
     os.DmlText
 FROM ObjectScripts os
-WHERE ISNULL({ddlExpression}, N'') LIKE N'%' + {searchParameter} + N'%'");
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM SearchTerms st
+    WHERE ISNULL({ddlExpression}, N'') NOT LIKE N'%' + st.Term + N'%'
+)");
         }
 
         string unionQuery = string.Join("\nUNION ALL\n", sections);
@@ -74,7 +89,13 @@ WHERE ISNULL({ddlExpression}, N'') LIKE N'%' + {searchParameter} + N'%'");
         return $@"
 SET NOCOUNT ON;
 
-WITH ObjectScripts AS
+WITH SearchTerms AS
+(
+    SELECT LTRIM(RTRIM(value)) AS Term
+    FROM STRING_SPLIT(@SearchText, N' ')
+    WHERE LTRIM(RTRIM(value)) <> N''
+),
+ObjectScripts AS
 (
     SELECT
         o.object_id AS ObjectId,

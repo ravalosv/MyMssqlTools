@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 using MssqlTools.SsmsTextSearch.Application.Abstractions;
 using MssqlTools.SsmsTextSearch.Domain.Enums;
 using MssqlTools.SsmsTextSearch.Domain.Models;
@@ -26,6 +28,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     private bool _includeFunctions = true;
     private bool _includeTriggers = true;
     private bool _isSearching;
+    private bool _suppressPreferenceSave;
     private int _maxResults = 250;
     private SearchResultItem? _selectedResult;
     private ConnectionContext? _currentConnection;
@@ -93,6 +96,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
             OnPropertyChanged(nameof(CanSearch));
+            SaveFilterPreferences();
         }
     }
 
@@ -110,6 +114,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
             OnPropertyChanged(nameof(CanSearch));
+            SaveFilterPreferences();
         }
     }
 
@@ -127,6 +132,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
             OnPropertyChanged(nameof(CanSearch));
+            SaveFilterPreferences();
         }
     }
 
@@ -144,6 +150,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
             OnPropertyChanged(nameof(CanSearch));
+            SaveFilterPreferences();
         }
     }
 
@@ -161,6 +168,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
             OnPropertyChanged(nameof(CanSearch));
+            SaveFilterPreferences();
         }
     }
 
@@ -300,6 +308,7 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
+        LoadFilterPreferences();
         await LoadSavedConnectionsAsync(cancellationToken);
 
         if (_connectionContextProvider is not null)
@@ -344,6 +353,81 @@ public sealed class SearchViewModel : INotifyPropertyChanged
         }
 
         StatusMessage = "No hay conexion activa ni conexiones guardadas. Use 'Nueva conexion'.";
+    }
+
+    private void LoadFilterPreferences()
+    {
+        string filePath = GetFilterPreferencesPath();
+        if (!File.Exists(filePath))
+        {
+            return;
+        }
+
+        try
+        {
+            var serializer = new XmlSerializer(typeof(SearchFilterPreferences));
+            using var stream = File.OpenRead(filePath);
+            if (serializer.Deserialize(stream) is not SearchFilterPreferences prefs)
+            {
+                return;
+            }
+
+            _suppressPreferenceSave = true;
+            IncludeTables = prefs.IncludeTables;
+            IncludeViews = prefs.IncludeViews;
+            IncludeStoredProcedures = prefs.IncludeStoredProcedures;
+            IncludeFunctions = prefs.IncludeFunctions;
+            IncludeTriggers = prefs.IncludeTriggers;
+        }
+        catch
+        {
+        }
+        finally
+        {
+            _suppressPreferenceSave = false;
+        }
+    }
+
+    private void SaveFilterPreferences()
+    {
+        if (_suppressPreferenceSave)
+        {
+            return;
+        }
+
+        try
+        {
+            string filePath = GetFilterPreferencesPath();
+            string directory = Path.GetDirectoryName(filePath) ?? string.Empty;
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            var prefs = new SearchFilterPreferences
+            {
+                IncludeTables = IncludeTables,
+                IncludeViews = IncludeViews,
+                IncludeStoredProcedures = IncludeStoredProcedures,
+                IncludeFunctions = IncludeFunctions,
+                IncludeTriggers = IncludeTriggers
+            };
+
+            var serializer = new XmlSerializer(typeof(SearchFilterPreferences));
+            using var stream = File.Create(filePath);
+            serializer.Serialize(stream, prefs);
+        }
+        catch
+        {
+        }
+    }
+
+    private static string GetFilterPreferencesPath()
+    {
+        string directory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MssqlTools.SsmsTextSearch");
+        return Path.Combine(directory, "searchFilters.xml");
     }
 
     public ConnectionContext CreateConnectionDraft()
@@ -670,5 +754,18 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    public sealed class SearchFilterPreferences
+    {
+        public bool IncludeTables { get; set; } = true;
+
+        public bool IncludeViews { get; set; } = true;
+
+        public bool IncludeStoredProcedures { get; set; } = true;
+
+        public bool IncludeFunctions { get; set; } = true;
+
+        public bool IncludeTriggers { get; set; } = true;
     }
 }
