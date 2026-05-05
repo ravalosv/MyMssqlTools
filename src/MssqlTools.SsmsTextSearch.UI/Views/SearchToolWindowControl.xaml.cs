@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -311,6 +312,14 @@ public partial class SearchToolWindowControl : UserControl
                 Clipboard.SetText(_viewModel.SelectedResult!.Location);
                 _viewModel.SetStatusMessage("Objeto copiado al portapapeles.");
                 e.Handled = true;
+                return;
+            }
+
+            if (Keyboard.FocusedElement is TextBoxBase textBoxBase)
+            {
+                textBoxBase.Copy();
+                e.Handled = true;
+                return;
             }
         }
     }
