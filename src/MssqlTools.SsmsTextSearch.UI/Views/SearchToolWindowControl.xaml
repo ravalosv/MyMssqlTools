@@ -13,6 +13,7 @@
              d:DesignWidth="1000">
     <UserControl.Resources>
         <utilities:BrushToColorConverter x:Key="BrushToColorConverter" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <Style x:Key="GridCellTextStyle" TargetType="TextBlock">
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="ToolTip" Value="{Binding}" />
@@ -88,6 +89,7 @@
                      ToolTip="Buscar nombre de objeto, columna o texto SQL. Atajo: Ctrl+F"
                      KeyDown="OnSearchTextBoxKeyDown"
                      VerticalAlignment="Center"
+                     IsEnabled="{Binding IsNotSearching}"
                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
             <Button Grid.Column="1"
                     Margin="0,0,8,0"
@@ -103,6 +105,7 @@
             <TextBox Grid.Column="3"
                      Width="72"
                      VerticalAlignment="Center"
+                     IsEnabled="{Binding IsNotSearching}"
                      Text="{Binding MaxResults, UpdateSourceTrigger=PropertyChanged}" />
 
             <DockPanel Grid.Row="1"
@@ -123,18 +126,39 @@
                             Content="Copiar objeto" />
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <ProgressBar DockPanel.Dock="Left"
+                             Width="120"
+                             Height="16"
+                             Margin="0,0,8,0"
+                             IsIndeterminate="True"
+                             Visibility="{Binding IsSearching, Converter={StaticResource BoolToVis}}" />
+                <TextBlock DockPanel.Dock="Left"
+                           Margin="0,0,12,0"
+                           VerticalAlignment="Center"
+                           Text="Buscando..."
+                           Visibility="{Binding IsSearching, Converter={StaticResource BoolToVis}}" />
+
+                <StackPanel Orientation="Horizontal"
+                            IsEnabled="{Binding IsNotSearching}">
                     <CheckBox Margin="0,0,12,0"
                               VerticalAlignment="Center"
-                              Content="Columnas"
-                              IsChecked="{Binding IncludeColumns}" />
+                              Content="Tablas"
+                              IsChecked="{Binding IncludeTables}" />
                     <CheckBox Margin="0,0,12,0"
                               VerticalAlignment="Center"
-                              Content="Definiciones"
-                              IsChecked="{Binding IncludeDefinitions}" />
+                              Content="Vistas"
+                              IsChecked="{Binding IncludeViews}" />
+                    <CheckBox Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Content="SP"
+                              IsChecked="{Binding IncludeStoredProcedures}" />
+                    <CheckBox Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Content="Funciones"
+                              IsChecked="{Binding IncludeFunctions}" />
                     <CheckBox VerticalAlignment="Center"
-                              Content="Mayus./minus."
-                              IsChecked="{Binding CaseSensitive}" />
+                              Content="Triggers"
+                              IsChecked="{Binding IncludeTriggers}" />
                 </StackPanel>
             </DockPanel>
         </Grid>

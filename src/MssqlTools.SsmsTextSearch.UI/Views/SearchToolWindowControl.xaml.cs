@@ -201,7 +201,6 @@ public partial class SearchToolWindowControl : UserControl
 
     private void OnResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        SelectBestScriptTab(_viewModel.SelectedResult);
         RefreshDdlPreviewDocument();
         RefreshDdlSearchMatches(selectFirstMatch: !string.IsNullOrWhiteSpace(DdlSearchTextBox.Text));
     }
@@ -271,39 +270,6 @@ public partial class SearchToolWindowControl : UserControl
         }
     }
 
-    private void SelectBestScriptTab(SearchResultItem? result)
-    {
-        if (result is null)
-        {
-            ScriptTabControl.SelectedItem = DdlTab;
-            RefreshDdlPreviewDocument();
-            return;
-        }
-
-        bool hasDdl = !string.IsNullOrWhiteSpace(result.DdlText);
-        bool hasDml = !string.IsNullOrWhiteSpace(result.DmlText);
-
-        if (!hasDdl && hasDml)
-        {
-            ScriptTabControl.SelectedItem = DmlTab;
-            return;
-        }
-
-        if (hasDml && PreferDml(result))
-        {
-            ScriptTabControl.SelectedItem = DmlTab;
-            return;
-        }
-
-        ScriptTabControl.SelectedItem = DdlTab;
-        RefreshDdlPreviewDocument();
-    }
-
-    private static bool PreferDml(SearchResultItem result)
-    {
-        return string.Equals(result.MatchType, "COLUMN", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(result.MatchType, "OBJECT_NAME", StringComparison.OrdinalIgnoreCase);
-    }
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {

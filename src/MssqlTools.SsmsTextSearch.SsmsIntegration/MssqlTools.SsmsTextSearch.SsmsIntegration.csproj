@@ -13,6 +13,11 @@
     <UseCodebase>true</UseCodebase>
   </PropertyGroup>
 
+  <!-- Depuracion: incluir PDB en el VSIX solo en Debug para que los breakpoints resuelvan. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <IncludeDebugSymbolsInVSIXContainer>true</IncludeDebugSymbolsInVSIXContainer>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\MssqlTools.SsmsTextSearch.Application\MssqlTools.SsmsTextSearch.Application.csproj" />
     <ProjectReference Include="..\MssqlTools.SsmsTextSearch.Domain\MssqlTools.SsmsTextSearch.Domain.csproj" />

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using MssqlTools.SsmsTextSearch.Domain.Models;
 
 namespace MssqlTools.SsmsTextSearch.Application.Validation;
@@ -20,6 +20,11 @@ internal static class SearchRequestValidator
         if (request.SearchText.Trim().Length < 2)
         {
             throw new InvalidOperationException("El texto a buscar debe tener al menos 2 caracteres.");
+        }
+
+        if (request.ObjectTypeCodes is null || request.ObjectTypeCodes.Length == 0)
+        {
+            throw new InvalidOperationException("Debe seleccionar al menos un tipo de objeto.");
         }
 
         if (request.Connection is null

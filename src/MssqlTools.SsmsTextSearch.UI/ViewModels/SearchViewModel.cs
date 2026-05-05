@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -19,9 +20,12 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     private readonly IObjectExplorerNavigator? _objectExplorerNavigator;
     private string _searchText = string.Empty;
     private string _statusMessage = "Pantalla cargada. Puede usar conexion activa o una conexion guardada.";
-    private bool _includeColumns = true;
-    private bool _includeDefinitions = true;
-    private bool _caseSensitive;
+    private bool _includeTables = true;
+    private bool _includeViews = true;
+    private bool _includeStoredProcedures = true;
+    private bool _includeFunctions = true;
+    private bool _includeTriggers = true;
+    private bool _isSearching;
     private int _maxResults = 250;
     private SearchResultItem? _selectedResult;
     private ConnectionContext? _currentConnection;
@@ -75,48 +79,88 @@ public sealed class SearchViewModel : INotifyPropertyChanged
         }
     }
 
-    public bool IncludeColumns
+    public bool IncludeTables
     {
-        get => _includeColumns;
+        get => _includeTables;
         set
         {
-            if (_includeColumns == value)
+            if (_includeTables == value)
             {
                 return;
             }
 
-            _includeColumns = value;
+            _includeTables = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
+            OnPropertyChanged(nameof(CanSearch));
         }
     }
 
-    public bool IncludeDefinitions
+    public bool IncludeViews
     {
-        get => _includeDefinitions;
+        get => _includeViews;
         set
         {
-            if (_includeDefinitions == value)
+            if (_includeViews == value)
             {
                 return;
             }
 
-            _includeDefinitions = value;
+            _includeViews = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
+            OnPropertyChanged(nameof(CanSearch));
         }
     }
 
-    public bool CaseSensitive
+    public bool IncludeStoredProcedures
     {
-        get => _caseSensitive;
+        get => _includeStoredProcedures;
         set
         {
-            if (_caseSensitive == value)
+            if (_includeStoredProcedures == value)
             {
                 return;
             }
 
-            _caseSensitive = value;
+            _includeStoredProcedures = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
+            OnPropertyChanged(nameof(CanSearch));
+        }
+    }
+
+    public bool IncludeFunctions
+    {
+        get => _includeFunctions;
+        set
+        {
+            if (_includeFunctions == value)
+            {
+                return;
+            }
+
+            _includeFunctions = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
+            OnPropertyChanged(nameof(CanSearch));
+        }
+    }
+
+    public bool IncludeTriggers
+    {
+        get => _includeTriggers;
+        set
+        {
+            if (_includeTriggers == value)
+            {
+                return;
+            }
+
+            _includeTriggers = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAnyObjectTypeSelected));
+            OnPropertyChanged(nameof(CanSearch));
         }
     }
 
@@ -202,7 +246,32 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     public string VisibleConnectionDetail => GetVisibleConnection()?.ToDisplayText()
         ?? "Use 'Nueva conexion' para agregar o guardar una conexion.";
 
-    public bool CanSearch => !string.IsNullOrWhiteSpace(SearchText);
+    public bool HasAnyObjectTypeSelected => IncludeTables
+        || IncludeViews
+        || IncludeStoredProcedures
+        || IncludeFunctions
+        || IncludeTriggers;
+
+    public bool IsSearching
+    {
+        get => _isSearching;
+        private set
+        {
+            if (_isSearching == value)
+            {
+                return;
+            }
+
+            _isSearching = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsNotSearching));
+            OnPropertyChanged(nameof(CanSearch));
+        }
+    }
+
+    public bool IsNotSearching => !IsSearching;
+
+    public bool CanSearch => !string.IsNullOrWhiteSpace(SearchText) && HasAnyObjectTypeSelected && IsNotSearching;
 
     public bool CanCopyObject => !string.IsNullOrWhiteSpace(SelectedResult?.Location);
 
@@ -333,35 +402,90 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
     public async Task SearchAsync(CancellationToken cancellationToken)
     {
+        if (IsSearching)
+        {
+            return;
+        }
+
         ConnectionContext effectiveConnection = BuildEffectiveConnection();
 
         var request = new SearchRequest
         {
             SearchText = SearchText,
             Connection = effectiveConnection,
-            IncludeColumns = IncludeColumns,
-            IncludeDefinitions = IncludeDefinitions,
-            CaseSensitive = CaseSensitive,
+            ObjectTypeCodes = BuildSelectedObjectTypeCodes(),
+            IncludeColumns = true,
+            IncludeDefinitions = true,
+            CaseSensitive = false,
             MaxResults = MaxResults
         };
 
-        SearchResponse response = await _searchDatabaseTextUseCase.ExecuteAsync(request, cancellationToken);
-
-        SelectedResult = null;
-        Results.Clear();
-        foreach (SearchResultItem item in response.Items)
+        try
         {
-            Results.Add(item);
+            IsSearching = true;
+            StatusMessage = "Buscando...";
+
+            SearchResponse response = await _searchDatabaseTextUseCase.ExecuteAsync(request, cancellationToken);
+
+            SelectedResult = null;
+            Results.Clear();
+            foreach (SearchResultItem item in response.Items)
+            {
+                Results.Add(item);
+            }
+
+            string sourceText = response.ConnectionUsed.Source switch
+            {
+                ConnectionContextSource.SavedConnection => "conexion guardada",
+                ConnectionContextSource.ActiveEditor => "conexion activa",
+                _ => "conexion manual"
+            };
+
+            StatusMessage = $"{response.TotalCount} resultado(s) en {response.ConnectionUsed.ToDisplayText()} ({sourceText})";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = ex.Message;
+            throw;
+        }
+        finally
+        {
+            IsSearching = false;
+        }
+    }
+
+    private string[] BuildSelectedObjectTypeCodes()
+    {
+        var codes = new List<string>();
+
+        if (IncludeTables)
+        {
+            codes.Add("U");
         }
 
-        string sourceText = response.ConnectionUsed.Source switch
+        if (IncludeViews)
         {
-            ConnectionContextSource.SavedConnection => "conexion guardada",
-            ConnectionContextSource.ActiveEditor => "conexion activa",
-            _ => "conexion manual"
-        };
+            codes.Add("V");
+        }
 
-        StatusMessage = $"{response.TotalCount} resultado(s) en {response.ConnectionUsed.ToDisplayText()} ({sourceText})";
+        if (IncludeStoredProcedures)
+        {
+            codes.Add("P");
+        }
+
+        if (IncludeFunctions)
+        {
+            codes.Add("FN");
+            codes.Add("IF");
+            codes.Add("TF");
+        }
+
+        if (IncludeTriggers)
+        {
+            codes.Add("TR");
+        }
+
+        return codes.ToArray();
     }
 
     public void SetStatusMessage(string message)

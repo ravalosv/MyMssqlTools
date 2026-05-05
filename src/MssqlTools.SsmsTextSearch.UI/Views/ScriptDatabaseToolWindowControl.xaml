@@ -1,0 +1,547 @@
+<UserControl x:Class="MssqlTools.SsmsTextSearch.UI.Views.ScriptDatabaseToolWindowControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Focusable="True"
+             d:DesignHeight="720"
+             d:DesignWidth="960">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style x:Key="SectionTitleText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Foreground" Value="#FF1A1A1A" />
+        </Style>
+        <Style x:Key="MutedHelpText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#FF5C5C5C" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+            <Setter Property="LineHeight" Value="18" />
+        </Style>
+        <Style x:Key="PresetButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+        </Style>
+        <Style x:Key="WizardNavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="16"
+          AutomationProperties.Name="Asistente Script DataBase">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="200" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Titulo -->
+        <TextBlock Grid.Row="0"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Text="Script DataBase" />
+
+        <!-- Cabecera asistente: progreso + titulo del paso -->
+        <Border Grid.Row="1"
+                Margin="0,16,0,12"
+                Padding="12,10"
+                Background="#FFF0F4F8"
+                BorderBrush="#FFB8C4CE"
+                BorderThickness="1"
+                CornerRadius="2"
+                AutomationProperties.Name="Progreso del asistente">
+            <StackPanel>
+                <ProgressBar Height="6"
+                             Margin="0,0,0,10"
+                             Maximum="5"
+                             Minimum="0"
+                             Value="{Binding WizardProgressValue, Mode=OneWay}"
+                             Foreground="#FF0B6E4F"
+                             Background="#FFE0E0E0" />
+                <TextBlock FontSize="15"
+                           FontWeight="SemiBold"
+                           Text="{Binding WizardProgressSummary}" />
+                <TextBlock Margin="0,6,0,0"
+                           Style="{StaticResource MutedHelpText}"
+                           Text="Seis pasos: conexion, modo DDL/DML, objetos, destino, resumen y resultado. DDL y DML no se mezclan en una misma generacion." />
+            </StackPanel>
+        </Border>
+
+        <!-- Contenido por paso (un panel visible) -->
+        <Grid Grid.Row="2"
+              Margin="0,0,0,8">
+            <!-- Paso 1: Conexion -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepConnection, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 1, conexion">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Style="{StaticResource SectionTitleText}"
+                               Text="Conexion a la base de datos" />
+                    <TextBlock Grid.Row="1"
+                               Style="{StaticResource MutedHelpText}"
+                               Margin="0,0,0,12"
+                               Text="Seleccione una conexion guardada o cree una nueva. A continuacion elegira modo DDL o DML, objetos, destino y revisara un resumen antes de generar." />
+
+                    <DockPanel Grid.Row="2"
+                               LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Right"
+                                    Orientation="Horizontal">
+                            <Button Margin="0,0,8,0"
+                                    Padding="12,6"
+                                    MinHeight="36"
+                                    Click="OnNewConnectionClick"
+                                    Content="Nueva conexion" />
+                            <Button Margin="0,0,8,0"
+                                    Padding="12,6"
+                                    MinHeight="36"
+                                    IsEnabled="{Binding HasSelectedSavedConnection}"
+                                    Click="OnEditConnectionClick"
+                                    Content="Editar" />
+                            <Button Padding="12,6"
+                                    MinHeight="36"
+                                    IsEnabled="{Binding HasSelectedSavedConnection}"
+                                    Click="OnDeleteConnectionClick"
+                                    Content="Eliminar" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,12,0">
+                            <Label Content="_Conexion"
+                                   Target="{Binding ElementName=SavedConnectionsCombo}" />
+                            <ComboBox x:Name="SavedConnectionsCombo"
+                                      Margin="0,4,0,0"
+                                      MinHeight="32"
+                                      DisplayMemberPath="DisplayText"
+                                      ItemsSource="{Binding SavedConnections}"
+                                      SelectedItem="{Binding SelectedSavedConnection, Mode=TwoWay}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <!-- Paso 2: DDL o DML -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepMode, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 2, modo DDL o DML">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleText}"
+                               Text="Modo de generacion" />
+                    <TextBlock Style="{StaticResource MutedHelpText}"
+                               Margin="0,0,0,16"
+                               Text="Elija una opcion por corrida: DDL genera definicion de objetos; DML genera INSERT solo para tablas donde marque la columna Datos." />
+                    <RadioButton Margin="0,0,0,8"
+                                 MinHeight="32"
+                                 VerticalContentAlignment="Center"
+                                 GroupName="ScriptGenerationMode"
+                                 Content="Solo DDL (definicion de objetos / esquema)"
+                                 IsChecked="{Binding IsSchemaGenerationMode, Mode=TwoWay}" />
+                    <RadioButton MinHeight="32"
+                                 VerticalContentAlignment="Center"
+                                 GroupName="ScriptGenerationMode"
+                                 Content="Solo DML (INSERT en tablas con datos marcados)"
+                                 IsChecked="{Binding IsDataGenerationMode, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Paso 3: Objetos -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepObjects, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 3, objetos del script">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitleText}"
+                                   Text="Objetos a incluir" />
+
+                        <TextBlock Margin="0,0,0,8"
+                                   Style="{StaticResource SectionTitleText}"
+                                   Text="Seleccion rapida" />
+                        <WrapPanel Margin="0,0,0,12">
+                            <Button Click="OnSelectWholeDatabaseClick"
+                                    Content="Toda la base"
+                                    Style="{StaticResource PresetButton}" />
+                            <Button Click="OnSelectAllTablesClick"
+                                    Content="Todas las tablas"
+                                    Style="{StaticResource PresetButton}" />
+                            <Button Click="OnSelectAllViewsClick"
+                                    Content="Todas las vistas"
+                                    Style="{StaticResource PresetButton}" />
+                            <Button Click="OnSelectAllProceduresClick"
+                                    Content="Todos los SP"
+                                    Style="{StaticResource PresetButton}" />
+                            <Button Click="OnSelectAllFunctionsClick"
+                                    Content="Todas las funciones"
+                                    Style="{StaticResource PresetButton}" />
+                            <Button Click="OnSelectAllTriggersClick"
+                                    Content="Todos los triggers"
+                                    Style="{StaticResource PresetButton}" />
+                        </WrapPanel>
+
+                        <TextBlock Margin="0,0,0,8"
+                                   Style="{StaticResource SectionTitleText}"
+                                   Text="Filtro de lista (solo visualizacion)" />
+                        <TextBlock Style="{StaticResource MutedHelpText}"
+                                   Margin="0,0,0,8"
+                                   Text="En modo solo DML solo se listan tablas." />
+                        <WrapPanel Margin="0,0,0,8"
+                                   IsEnabled="{Binding IsSchemaGenerationMode}">
+                            <CheckBox Margin="0,0,16,8"
+                                      MinHeight="32"
+                                      VerticalContentAlignment="Center"
+                                      Content="Tablas"
+                                      IsChecked="{Binding IncludeTables, Mode=TwoWay}" />
+                            <CheckBox Margin="0,0,16,8"
+                                      MinHeight="32"
+                                      VerticalContentAlignment="Center"
+                                      Content="Vistas"
+                                      IsChecked="{Binding IncludeViews, Mode=TwoWay}" />
+                            <CheckBox Margin="0,0,16,8"
+                                      MinHeight="32"
+                                      VerticalContentAlignment="Center"
+                                      Content="Procedimientos"
+                                      IsChecked="{Binding IncludeProcedures, Mode=TwoWay}" />
+                            <CheckBox Margin="0,0,16,8"
+                                      MinHeight="32"
+                                      VerticalContentAlignment="Center"
+                                      Content="Funciones"
+                                      IsChecked="{Binding IncludeFunctions, Mode=TwoWay}" />
+                            <CheckBox Margin="0,0,16,8"
+                                      MinHeight="32"
+                                      VerticalContentAlignment="Center"
+                                      Content="Triggers"
+                                      IsChecked="{Binding IncludeTriggers, Mode=TwoWay}" />
+                        </WrapPanel>
+                        <StackPanel Margin="0,0,0,12"
+                                    Orientation="Horizontal">
+                            <Label Content="Bus_car"
+                                   VerticalAlignment="Center"
+                                   Target="{Binding ElementName=ObjectFilterBox}" />
+                            <TextBox x:Name="ObjectFilterBox"
+                                     Width="280"
+                                     MinHeight="32"
+                                     Margin="8,0,0,0"
+                                     VerticalContentAlignment="Center"
+                                     AutomationProperties.Name="Filtro por nombre o esquema"
+                                     Text="{Binding ObjectFilterText, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <TextBlock Margin="0,8,0,8"
+                                   Style="{StaticResource SectionTitleText}"
+                                   Text="Objetos" />
+                        <DataGrid MinHeight="220"
+                                  MaxHeight="380"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  GridLinesVisibility="Horizontal"
+                                  HeadersVisibility="Column"
+                                  IsReadOnly="False"
+                                  ItemsSource="{Binding VisibleObjects}"
+                                  RowHeight="36"
+                                  SelectionMode="Single"
+                                  SelectionUnit="FullRow"
+                                  AutomationProperties.Name="Lista de objetos">
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn Width="48"
+                                                        Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                        Header="Sel." />
+                                <DataGridCheckBoxColumn Width="56"
+                                                        Binding="{Binding IncludeData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                        Header="Datos" />
+                                <DataGridTextColumn Width="100"
+                                                    Binding="{Binding SchemaName}"
+                                                    Header="Esquema"
+                                                    IsReadOnly="True" />
+                                <DataGridTextColumn Width="*"
+                                                    MinWidth="120"
+                                                    Binding="{Binding ObjectName}"
+                                                    Header="Objeto"
+                                                    IsReadOnly="True" />
+                                <DataGridTextColumn Width="120"
+                                                    Binding="{Binding ObjectTypeDisplayName}"
+                                                    Header="Tipo"
+                                                    IsReadOnly="True" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button Margin="0,0,8,0"
+                                    MinHeight="32"
+                                    Padding="10,6"
+                                    Click="OnSelectVisibleClick"
+                                    Content="Seleccionar visibles" />
+                            <Button Margin="0,0,8,0"
+                                    MinHeight="32"
+                                    Padding="10,6"
+                                    Click="OnClearVisibleClick"
+                                    Content="Limpiar visibles" />
+                            <Button Margin="0,0,8,0"
+                                    MinHeight="32"
+                                    Padding="10,6"
+                                    Click="OnEnableDataVisibleClick"
+                                    Content="Datos: si (visibles)" />
+                            <Button MinHeight="32"
+                                    Padding="10,6"
+                                    Click="OnDisableDataVisibleClick"
+                                    Content="Datos: no (visibles)" />
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Paso 4: Destino del script -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepDestination, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 4, destino del script">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleText}"
+                               Text="Destino del script" />
+                    <TextBlock Style="{StaticResource MutedHelpText}"
+                               Margin="0,0,0,16"
+                               Text="Indique donde debe mostrarse o guardarse el resultado. Si elige archivo, se pedira la ruta al finalizar." />
+                    <RadioButton Margin="0,0,0,8"
+                                 MinHeight="32"
+                                 VerticalContentAlignment="Center"
+                                 GroupName="ScriptOutputDestination"
+                                 Content="Ventana de la herramienta (memoria)"
+                                 IsChecked="{Binding IsOutputDestinationToolBuffer, Mode=TwoWay}" />
+                    <RadioButton Margin="0,0,0,8"
+                                 MinHeight="32"
+                                 VerticalContentAlignment="Center"
+                                 GroupName="ScriptOutputDestination"
+                                 Content="Archivo .sql (se pedira ruta al finalizar)"
+                                 IsChecked="{Binding IsOutputDestinationSqlFile, Mode=TwoWay}" />
+                    <RadioButton MinHeight="32"
+                                 VerticalContentAlignment="Center"
+                                 GroupName="ScriptOutputDestination"
+                                 Content="Editor de consulta de SSMS (nueva ventana)"
+                                 IsChecked="{Binding IsOutputDestinationSsmsQuery, Mode=TwoWay}"
+                                 IsEnabled="{Binding CanUseSsmsEditorDestination}"
+                                 ToolTip="Requiere integracion con el host. Si no esta disponible, use la ventana de la herramienta o archivo." />
+                </StackPanel>
+            </Border>
+
+            <!-- Paso 5: Resumen -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepSummary, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 5, resumen antes de generar">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleText}"
+                               Text="Resumen de la generacion" />
+                    <TextBlock Style="{StaticResource MutedHelpText}"
+                               Margin="0,0,0,12"
+                               Text="Confirme la configuracion. Pulse Finalizar para ejecutar la generacion del script." />
+                    <TextBlock Margin="0,0,0,16"
+                               FontSize="13"
+                               Foreground="#FF1A1A1A"
+                               Text="{Binding WizardSummaryText}"
+                               TextWrapping="Wrap" />
+                    <CheckBox MinHeight="32"
+                              VerticalContentAlignment="Center"
+                              Content="Preguntar si incluir dependencias no seleccionadas al finalizar"
+                              IsChecked="{Binding PromptIncludeDependenciesBeforeGenerate, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Paso 6: Resultado -->
+            <Border Padding="12"
+                    Background="#FFF7F7F7"
+                    BorderBrush="#FFD0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    Visibility="{Binding IsWizardStepResult, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="Paso 6, resultado de la generacion">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SectionTitleText}"
+                               Text="Resultado de la ejecucion" />
+                    <TextBlock Grid.Row="1"
+                               Margin="0,0,0,8"
+                               Style="{StaticResource MutedHelpText}"
+                               Text="Vista previa del script generado. Puede copiar, volver al resumen para ajustar y finalizar de nuevo, o iniciar una sesion nueva." />
+                    <TextBox x:Name="ResultTextBox"
+                             Grid.Row="2"
+                             MinHeight="200"
+                             AcceptsReturn="True"
+                             HorizontalScrollBarVisibility="Auto"
+                             IsReadOnly="True"
+                             Text="{Binding ScriptText, Mode=OneWay}"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             AutomationProperties.Name="Vista previa del script generado" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Estado (siempre visible) -->
+        <Border Grid.Row="3"
+                Margin="0,0,0,8"
+                Padding="10,8"
+                Background="#FFFAFAFA"
+                BorderBrush="#FFE0E0E0"
+                BorderThickness="1">
+            <TextBlock MaxWidth="920"
+                       Foreground="#FF333333"
+                       Text="{Binding StatusMessage}"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Pie: navegacion tipo asistente -->
+        <Border Grid.Row="4"
+                Padding="4,12,4,4"
+                BorderBrush="#FFE0E0E0"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <!-- Paso 1 conexion: Siguiente -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepConnection, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Right"
+                            MinWidth="140"
+                            Click="OnWizardNextFromConnectionClick"
+                            Content="Siguiente"
+                            FontWeight="SemiBold"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanWizardGoNextFromConnection}"
+                            Style="{StaticResource WizardNavButton}" />
+                </DockPanel>
+
+                <!-- Paso 2 modo: Atras + Siguiente -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Left"
+                            MinWidth="120"
+                            Margin="0,0,8,0"
+                            Click="OnWizardBackFromModeClick"
+                            Content="Atras"
+                            Style="{StaticResource WizardNavButton}" />
+                    <Button DockPanel.Dock="Right"
+                            MinWidth="140"
+                            Click="OnWizardNextFromModeClick"
+                            Content="Siguiente"
+                            FontWeight="SemiBold"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanWizardGoNextFromMode}"
+                            Style="{StaticResource WizardNavButton}" />
+                </DockPanel>
+
+                <!-- Paso 3 objetos: Atras + Siguiente -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepObjects, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Left"
+                            MinWidth="120"
+                            Margin="0,0,8,0"
+                            Click="OnWizardBackFromObjectsClick"
+                            Content="Atras"
+                            Style="{StaticResource WizardNavButton}" />
+                    <Button DockPanel.Dock="Right"
+                            MinWidth="140"
+                            Click="OnWizardNextFromObjectsClick"
+                            Content="Siguiente"
+                            FontWeight="SemiBold"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanWizardGoNextFromObjects}"
+                            Style="{StaticResource WizardNavButton}" />
+                </DockPanel>
+
+                <!-- Paso 4 destino: Atras + Siguiente -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepDestination, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Left"
+                            MinWidth="120"
+                            Margin="0,0,8,0"
+                            Click="OnWizardBackFromDestinationClick"
+                            Content="Atras"
+                            Style="{StaticResource WizardNavButton}" />
+                    <Button DockPanel.Dock="Right"
+                            MinWidth="140"
+                            Click="OnWizardNextFromDestinationClick"
+                            Content="Siguiente"
+                            FontWeight="SemiBold"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanWizardGoNextFromDestination}"
+                            Style="{StaticResource WizardNavButton}" />
+                </DockPanel>
+
+                <!-- Paso 5 resumen: Atras + Finalizar -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepSummary, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Left"
+                            MinWidth="120"
+                            Margin="0,0,8,0"
+                            Click="OnWizardBackFromSummaryClick"
+                            Content="Atras"
+                            Style="{StaticResource WizardNavButton}" />
+                    <Button DockPanel.Dock="Right"
+                            MinWidth="160"
+                            Click="OnFinalizeWizardClick"
+                            Content="Finalizar"
+                            FontWeight="SemiBold"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanWizardFinalize}"
+                            Style="{StaticResource WizardNavButton}" />
+                </DockPanel>
+
+                <!-- Paso 6 resultado: Atras + Copiar + Nueva sesion -->
+                <DockPanel LastChildFill="False"
+                           Visibility="{Binding IsWizardStepResult, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Left"
+                            MinWidth="140"
+                            Margin="0,0,8,0"
+                            Click="OnWizardBackFromResultClick"
+                            Content="Atras al resumen"
+                            Style="{StaticResource WizardNavButton}" />
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal">
+                        <Button MinWidth="120"
+                                Click="OnCopyScriptClick"
+                                Content="Copiar script"
+                                IsEnabled="{Binding CanCopyScript}"
+                                Style="{StaticResource WizardNavButton}" />
+                        <Button MinWidth="140"
+                                Click="OnWizardNewSessionClick"
+                                Content="Nueva sesion"
+                                Style="{StaticResource WizardNavButton}" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

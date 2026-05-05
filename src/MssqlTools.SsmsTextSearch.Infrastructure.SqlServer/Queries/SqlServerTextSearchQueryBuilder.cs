@@ -2,7 +2,7 @@ namespace MssqlTools.SsmsTextSearch.Infrastructure.SqlServer.Queries;
 
 internal static class SqlServerTextSearchQueryBuilder
 {
-    public static string Build(bool includeColumns, bool includeDefinitions, bool caseSensitive)
+    public static string Build(bool includeColumns, bool includeDefinitions, bool caseSensitive, string[] objectTypeCodes)
     {
         string objectExpression = caseSensitive
             ? "os.ObjectName COLLATE Latin1_General_100_CS_AS"
@@ -18,6 +18,7 @@ internal static class SqlServerTextSearchQueryBuilder
 
         string searchParameter = "@SearchText";
         string maxResultsExpression = "CASE WHEN @MaxResults IS NULL OR @MaxResults <= 0 THEN 2147483647 ELSE @MaxResults END";
+        string objectTypesInExpression = BuildObjectTypesInExpression(objectTypeCodes);
 
         var sections = new System.Collections.Generic.List<string>();
 
@@ -164,7 +165,7 @@ WITH ObjectScripts AS
     INNER JOIN sys.schemas s ON s.schema_id = o.schema_id
     LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
     WHERE o.is_ms_shipped = 0
-      AND o.type IN ('U', 'V', 'P', 'FN', 'IF', 'TF', 'TR')
+      AND o.type IN {objectTypesInExpression}
 ),
 SearchResults AS
 (
@@ -180,6 +181,56 @@ SELECT TOP ({maxResultsExpression})
     DdlText,
     DmlText
 FROM SearchResults
-ORDER BY ObjectType, SchemaName, ObjectName;";
+ORDER BY
+    CASE MatchType
+        WHEN 'OBJECT_NAME' THEN 0
+        WHEN 'COLUMN' THEN 1
+        ELSE 2
+    END,
+    ObjectType,
+    SchemaName,
+    ObjectName,
+    Location;";
+    }
+
+    private static string BuildObjectTypesInExpression(string[] objectTypeCodes)
+    {
+        var allowed = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+        {
+            "U",
+            "V",
+            "P",
+            "FN",
+            "IF",
+            "TF",
+            "TR"
+        };
+
+        var distinct = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+        if (objectTypeCodes is not null)
+        {
+            foreach (string code in objectTypeCodes)
+            {
+                if (string.IsNullOrWhiteSpace(code))
+                {
+                    continue;
+                }
+
+                string normalized = code.Trim().ToUpperInvariant();
+                if (!allowed.Contains(normalized))
+                {
+                    continue;
+                }
+
+                distinct.Add(normalized);
+            }
+        }
+
+        if (distinct.Count == 0)
+        {
+            distinct.Add("U");
+        }
+
+        return "('" + string.Join("','", distinct) + "')";
     }
 }

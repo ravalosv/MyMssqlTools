@@ -14,11 +14,12 @@ public sealed class SqlServerDatabaseTextSearchService : IDatabaseTextSearchServ
     public async Task<IReadOnlyList<SearchResultItem>> SearchAsync(SearchRequest request, CancellationToken cancellationToken)
     {
         var results = new List<SearchResultItem>();
-        string connectionString = BuildConnectionString(request.Connection!);
+        string connectionString = SqlServerConnectionStringFactory.Build(request.Connection!);
         string commandText = SqlServerTextSearchQueryBuilder.Build(
             request.IncludeColumns,
             request.IncludeDefinitions,
-            request.CaseSensitive);
+            request.CaseSensitive,
+            request.ObjectTypeCodes);
 
         using var connection = new SqlConnection(connectionString);
         using var command = new SqlCommand(commandText, connection)
@@ -61,25 +62,5 @@ public sealed class SqlServerDatabaseTextSearchService : IDatabaseTextSearchServ
         }
 
         return results;
-    }
-
-    private static string BuildConnectionString(ConnectionContext connection)
-    {
-        var builder = new SqlConnectionStringBuilder
-        {
-            DataSource = connection.ServerName,
-            InitialCatalog = connection.DatabaseName,
-            Encrypt = true,
-            TrustServerCertificate = true,
-            IntegratedSecurity = connection.IsIntegratedSecurity()
-        };
-
-        if (!builder.IntegratedSecurity)
-        {
-            builder.UserID = connection.UserName ?? string.Empty;
-            builder.Password = connection.Password ?? string.Empty;
-        }
-
-        return builder.ConnectionString;
     }
 }

@@ -4,8 +4,8 @@
                  xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Id="MssqlTools.SsmsTextSearch"
-              Version="0.1.25"
-              Language="es-VE"
+              Version="0.1.38"
+              Language="es-MX"
               Publisher="ravalosv@gmail.com" />
     <DisplayName>MSSQL Tools - SQL Text Search</DisplayName>
     <Description xml:space="preserve">Herramienta para buscar texto en la conexion activa o manual de SQL Server desde SSMS.</Description>

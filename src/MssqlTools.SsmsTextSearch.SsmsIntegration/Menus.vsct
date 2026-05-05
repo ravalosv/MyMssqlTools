@@ -24,11 +24,23 @@
           <LocCanonicalName>.Tools.BusquedaDeTextoSql</LocCanonicalName>
         </Strings>
       </Button>
+      <Button guid="guidOpenTextSearchCommandSet" id="OpenScriptDatabaseToolWindowCommandId" priority="0x0110" type="Button">
+        <Parent guid="guidOpenTextSearchCommandSet" id="ToolsMenuGroup" />
+        <Icon guid="ImageCatalogGuid" id="Script" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Script DataBase</ButtonText>
+          <LocCanonicalName>.Tools.ScriptDataBase</LocCanonicalName>
+        </Strings>
+      </Button>
     </Buttons>
   </Commands>
 
   <CommandPlacements>
     <CommandPlacement guid="guidOpenTextSearchCommandSet" id="OpenTextSearchToolWindowCommandId" priority="0x0100">
+      <Parent guid="guidOpenTextSearchCommandSet" id="StandardToolbarGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="guidOpenTextSearchCommandSet" id="OpenScriptDatabaseToolWindowCommandId" priority="0x0110">
       <Parent guid="guidOpenTextSearchCommandSet" id="StandardToolbarGroup" />
     </CommandPlacement>
   </CommandPlacements>
@@ -39,6 +51,7 @@
       <IDSymbol name="ToolsMenuGroup" value="0x1020" />
       <IDSymbol name="StandardToolbarGroup" value="0x1021" />
       <IDSymbol name="OpenTextSearchToolWindowCommandId" value="0x0100" />
+      <IDSymbol name="OpenScriptDatabaseToolWindowCommandId" value="0x0101" />
     </GuidSymbol>
   </Symbols>
 </CommandTable>

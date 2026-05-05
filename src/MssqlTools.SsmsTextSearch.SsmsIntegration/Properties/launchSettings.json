@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "SQL Server Management Studio": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Microsoft SQL Server Management Studio 21\\Release\\Common7\\IDE\\Ssms.exe"
+    }
+  }
+}
